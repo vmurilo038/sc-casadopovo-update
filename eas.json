@@ -1,0 +1,25 @@
+{
+  "cli": {
+    "version": ">= 5.7.0",
+    "promptToConfigurePushNotifications": false
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal"
+    },
+    "preview": {
+      "distribution": "internal"
+    },
+    "production": {}
+  },
+  "submit": {
+    "production": {
+      "ios": {
+        "appleId": "doyourlegacy@gmail.com",
+        "ascAppId": "6474357148",
+        "appleTeamId": "LV4X3Z4QUX"
+      }
+    }
+  }
+}
