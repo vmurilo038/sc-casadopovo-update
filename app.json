@@ -1,0 +1,49 @@
+{
+  "expo": {
+    "name": "CMSGA",
+    "slug": "app-casa-do-povo",
+    "owner": "sistemasconfitec",
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
+    "version": "1.0.5",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "bundleIdentifier": "com.confitec.cmsga",
+      "buildNumber": "1.0.5",
+      "supportsTablet": true,
+      "infoPlist": {
+        "UIBackgroundModes": [
+          "audio"
+        ]
+      }
+    },
+    "android": {
+      "package": "com.confitec.cmsga",
+      "versionCode": 105,
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/icon_foreground.png"
+      }
+    },
+    "updates": {
+      "fallbackToCacheTimeout": 30000
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "d2a1ba25-0dd4-43d6-ad62-e9fd614e1b66"
+      }
+    }
+  }
+}
