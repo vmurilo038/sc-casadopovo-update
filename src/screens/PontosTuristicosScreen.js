@@ -51,7 +51,7 @@ export default function PontosTuristicosScreen(props) {
 								onPress={() => {
 									props.navigation.navigate('PontosTuristicosDetailsScreen', { pontoTuristico })
 								}}
-								style={{...globalStyles.itemContainer, padding: 0, borderWidth:0}}
+								style={{ ...globalStyles.itemContainer, padding: 0, borderWidth: 0 }}
 							>
 								<ImageBackground
 									source={{ uri: pontoTuristico?._embedded['wp:featuredmedia'][0]?.source_url }}
@@ -66,15 +66,15 @@ export default function PontosTuristicosScreen(props) {
 										style={{
 											width: '100%',
 											flexDirection: 'row',
-											backgroundColor: colors.primary+'77',
+											backgroundColor: colors.primary + '77',
 											padding: 5,
-											borderTopColor:'#FFF',
-											borderTopWidth:5
+											borderTopColor: '#FFF',
+											borderTopWidth: 5
 										}}
 									>
 										<Text
 											numberOfLines={1}
-											style={{...globalStyles.title, color: '#FFF', fontSize:20}}
+											style={{ ...globalStyles.title, color: '#FFF', fontSize: 20 }}
 										>{pontoTuristico.title.rendered}</Text>
 									</View>
 								</ImageBackground>

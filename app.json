@@ -28,7 +28,7 @@
     },
     "android": {
       "package": "com.confitec.cmcaucaia",
-      "versionCode": 105,
+      "versionCode": 200,
       "adaptiveIcon": {
         "backgroundColor": "#FFFFFF",
         "foregroundImage": "./assets/icon_foreground.png"

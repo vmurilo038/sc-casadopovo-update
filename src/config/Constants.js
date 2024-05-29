@@ -2,7 +2,7 @@ import { Buffer } from 'buffer';
 
 //export const baseURL = 'https://hidrolandia.sistemasconfitec.com.br';
 export const baseURL = 'https://cmcaucaia.sistemasc.com.br';
-export const esicURL = 'https://esic.cmsga.ce.gov.br';
+export const esicURL = 'https://cmcaucaia.gdic.com.br/modulo/esic/login/1215590';
 //export const baseURL = 'https://erere.ce.gov.br';
 //export const baseURL = 'https://alcantaras.ce.gov.br';
 

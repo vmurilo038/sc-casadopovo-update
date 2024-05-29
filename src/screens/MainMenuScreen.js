@@ -68,7 +68,7 @@ export default function MainMenuScreen({ navigation }) {
 
 					<TouchableOpacity
 						onPress={() => {
-							Linking.openURL("https://esic.cmsga.ce.gov.br/ouvidoria");
+							Linking.openURL("https://cmcaucaia.gdic.com.br/modulo/ouvidoria/login/1215590");
 						}}
 						style={{
 							flexDirection: 'row',
