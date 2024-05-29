@@ -17,8 +17,8 @@ import { colors } from './src/config/Constants';
 createPlayer();
 
 export default function App() {
-	NavigationBar.setBackgroundColorAsync("rgb(0, 95, 49)");
-	
+	NavigationBar.setBackgroundColorAsync(colors.darkPrimary);
+
 	let [fontsLoaded] = useFonts({
 		Montserrat_400Regular,
 		Montserrat_600SemiBold_Italic
@@ -47,7 +47,7 @@ export default function App() {
 		<Provider store={store}>
 			<PaperProvider theme={theme}>
 				<StatusBar style='light' />
-				<View style={{width: '100%', height: Constants.statusBarHeight, backgroundColor: 'rgb(0, 95, 49)'}}/>
+				<View style={{ width: '100%', height: Constants.statusBarHeight, backgroundColor: colors.darkPrimary }} />
 				<NavigationContainer>
 					<MainStackNavigator />
 				</NavigationContainer>

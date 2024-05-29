@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "CMSGA",
+    "name": "Câmara Caucaia",
     "slug": "app-casa-do-povo",
     "owner": "sistemasconfitec",
     "platforms": [
@@ -8,8 +8,8 @@
       "android",
       "web"
     ],
-    "version": "1.0.5",
-    "orientation": "portrait",
+    "version": "2.0.0",
+    "orientation": "default",
     "icon": "./assets/icon.png",
     "splash": {
       "image": "./assets/splash.png",
@@ -17,8 +17,8 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "bundleIdentifier": "com.confitec.cmsga",
-      "buildNumber": "1.0.5",
+      "bundleIdentifier": "com.confitec.cmcaucaia",
+      "buildNumber": "2.0.0",
       "supportsTablet": true,
       "infoPlist": {
         "UIBackgroundModes": [
@@ -27,7 +27,7 @@
       }
     },
     "android": {
-      "package": "com.confitec.cmsga",
+      "package": "com.confitec.cmcaucaia",
       "versionCode": 105,
       "adaptiveIcon": {
         "backgroundColor": "#FFFFFF",
