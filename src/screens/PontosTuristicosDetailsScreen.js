@@ -61,21 +61,21 @@ export default function PontosTuristicosDetailsScreen(props) {
 								>{pontoTuristico.title.rendered}</Text>
 							</View>
 							{pontoTuristico.content.rendered &&
-							<View
-								activeOpacity={0.8}
-								style={globalStyles.itemContainer}
-							>
-								<HTML
-									tagsStyles={{
-										p: { fontFamily: 'Montserrat_400Regular' },
-									}}
-									//containerStyle={{fontFamily:'Montserrat_400Regular'}}
+								<View
+									activeOpacity={0.8}
+									style={globalStyles.itemContainer}
+								>
+									<HTML
+										tagsStyles={{
+											p: { fontFamily: 'Montserrat_400Regular' },
+										}}
+										//containerStyle={{fontFamily:'Montserrat_400Regular'}}
 
-									source={{ html: pontoTuristico.content.rendered }} 
-									contentWidth={windowWidth}
-								
-								/>
-							</View>}
+										source={{ html: pontoTuristico.content.rendered }}
+										contentWidth={windowWidth}
+
+									/>
+								</View>}
 						</View>
 					</ScrollView>
 					<TouchableOpacity
@@ -87,8 +87,8 @@ export default function PontosTuristicosDetailsScreen(props) {
 						}}
 						onPress={async () => {
 							try {
-								/* console.log(pontoTuristico.meta_box["gr-ponto-turistico"].googlemaps); */
-								if(pontoTuristico.meta_box["gr-ponto-turistico"].googlemaps){
+								console.log(pontoTuristico.meta_box["gr-ponto-turistico"].googlemaps);
+								if (pontoTuristico.meta_box["gr-ponto-turistico"].googlemaps) {
 									const supported = await Linking.canOpenURL(pontoTuristico.meta_box["gr-ponto-turistico"].googlemaps);
 
 									if (supported) {
@@ -96,7 +96,7 @@ export default function PontosTuristicosDetailsScreen(props) {
 									} else {
 										Alert.alert("Erro ao abrir", "Tivemos um problema ao abrir o mapa.")
 									}
-								}else{
+								} else {
 									Alert.alert("Localização indisponível")
 								}
 							} catch (err) {
