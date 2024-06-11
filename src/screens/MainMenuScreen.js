@@ -209,6 +209,13 @@ export default function MainMenuScreen({ navigation }) {
 									iconName={"email-newsletter"}
 									iconSource={"MaterialCommunityIcons"}
 									title={"Carta de Serviços"} />
+								{/* <MenuItem
+									onPress={() => {
+										Linking.openURL("https://sapl.saogoncalodoamarante.ce.leg.br/parlamentar/");
+									}}
+									iconName={"television"}
+									iconSource={"MaterialCommunityIcons"}
+									title={"TV Câmara"} /> */}
 								<MenuItem
 									onPress={() => { navigation.navigate('PodcastScreen') }}
 									iconName={"ios-mic"}

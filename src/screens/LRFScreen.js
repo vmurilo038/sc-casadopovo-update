@@ -14,10 +14,10 @@ export default function LRFScreen({ navigation }) {
 	const [loading, setLoading] = useState(true);
 	const fetchLRFs = async () => {
 		const config = {
-            headers: {
-                'Authorization': `Basic ${tokenPref}`
-            }
-        }
+			headers: {
+				'Authorization': `Basic ${tokenPref}`
+			}
+		}
 
 		setLoading(true);
 		const resp = await api.get('/wp-json/wp/v2/app-lrf?per_page=100&page=1', config);
@@ -60,7 +60,7 @@ export default function LRFScreen({ navigation }) {
 							}}
 						>
 							<View style={styles.menuContainer}>
-								<LRFTypeButton
+								{/* <LRFTypeButton
 									onPress={() => {
 										navigation.navigate('LRFDetailsScreen', {
 											relatorio: 'CMED',
@@ -69,7 +69,7 @@ export default function LRFScreen({ navigation }) {
 									}}
 									title={"CMED"}
 									subtitle={"Cronograma Mensal da Execução de Desembolso"}
-								/>
+								/> */}
 								<LRFTypeButton
 									onPress={() => {
 										navigation.navigate('LRFDetailsScreen', {
@@ -80,7 +80,7 @@ export default function LRFScreen({ navigation }) {
 									title={"RGF"}
 									subtitle={"Relatório de Gestão Fiscal"}
 								/>
-								<LRFTypeButton
+								{/* <LRFTypeButton
 									onPress={() => {
 										navigation.navigate('LRFDetailsScreen', {
 											relatorio: 'PCPE',
@@ -159,7 +159,7 @@ export default function LRFScreen({ navigation }) {
 									}}
 									title={"PRGFIN"}
 									subtitle={"Programação Financeira"}
-								/>
+								/> */}
 							</View>
 						</View>}
 					</ScrollView>

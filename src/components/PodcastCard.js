@@ -14,9 +14,9 @@ import globalStyles from '../screens/globalStyles';
 
 export default function PodcastCard({ title, description, onPress, id, podcastUri, localUri, date }) {
 	const dispatch = useDispatch();
-	const prefeitura = useSelector(state => state.prefeitura.data);
-	const playingPodcast = useSelector(state => state.podcasts.playingPodcast);
-	const playingPodcastStatus = useSelector(state => state.podcasts.playingPodcastStatus);
+	const camara = useSelector(state => state.camara.data);
+	const playingPodcast = useSelector(state => state.podcasts?.playingPodcast);
+	const playingPodcastStatus = useSelector(state => state.podcasts?.playingPodcastStatus);
 	const [downloadProgress, setDownloadProgress] = useState(0);
 	const [menuVisible, setMenuVisible] = useState(false);
 
@@ -49,7 +49,7 @@ export default function PodcastCard({ title, description, onPress, id, podcastUr
 						}}
 					>
 						<Image
-							source={{ uri: prefeitura?.meta_box['logo-gestao']?.url }}
+							source={{ uri: camara.meta_box ? camara.meta_box.logo[0].url : 'fallback' }}
 							resizeMode={'contain'}
 							style={{
 								width: 70,
@@ -140,14 +140,14 @@ export default function PodcastCard({ title, description, onPress, id, podcastUr
 						fill={downloadProgress * 100}
 						tintColor={colors.secondary}
 						backgroundColor={colors.primary}>
-								{
-									(fill) => (
-										<Text style={{ fontSize: 10 }}>
-											{Math.round(downloadProgress * 100)}%
-										</Text>
-									)
-								}
-							</AnimatedCircularProgress>}
+						{
+							(fill) => (
+								<Text style={{ fontSize: 10 }}>
+									{Math.round(downloadProgress * 100)}%
+								</Text>
+							)
+						}
+					</AnimatedCircularProgress>}
 					<Text
 						style={{ ...globalStyles.text, marginLeft: 10 }}
 					>{date}</Text>
