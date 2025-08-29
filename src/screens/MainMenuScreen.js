@@ -23,8 +23,8 @@ export default function MainMenuScreen({ navigation }) {
 
 	useEffect(() => {
 		dispatch(camaraActions.fetchCamara())
+		//dispatch(legislaturasActions.fetchLegislaturas())
 		dispatch(vereadoresActions.fetchVereadores())
-		dispatch(legislaturasActions.fetchLegislaturas())
 		dispatch(ouvidoriaActions.fetchOuvidoria())
 	}, []);
 
