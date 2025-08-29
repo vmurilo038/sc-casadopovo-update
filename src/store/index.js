@@ -12,6 +12,7 @@ import { municipioReducer } from './ducks/municipioDuck';
 import { acoesReducer } from './ducks/acoesDuck';
 import { ouvidoriaReducer } from './ducks/ouvidoriaDuck';
 import { podcastsReducer } from './ducks/podcastDuck';
+import { LegislaturasReducer } from './ducks/legislaturasDuck';
 
 const sagaMiddleware = createSagaMiddleware();
 
@@ -20,6 +21,7 @@ const rootReducer = combineReducers({
     pontosTuristicos: pontosTuristicosReducer,
     noticias: noticiasReducer,
     vereadores: vereadoresReducer,
+    legislaturas: LegislaturasReducer,
     diarioOficial: diarioOficialReducer,
     CNDs: CNDsReducer,
     municipio: municipioReducer,

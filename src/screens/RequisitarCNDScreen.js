@@ -184,7 +184,6 @@ export default function RequisitarCNDScreen({ route, navigation }) {
 				data.append('bairro', bairro.value);
 				setIsSubmitting(true);
 				const response = await api.post(`/wp-json/contact-form-7/v1/contact-forms/${idContactForm7CND}/feedback`, data);
-				console.log(response.data);
 				if (response.data.status === 'mail_sent') {
 					Alert.alert('Enviado com sucesso', `Verificar status da sua CND`, [{ text: 'ok', onPress: () => navigation.navigate('CNDsScreen') }]);
 					//console.log(response.data.message.split(':')[1].trim())
@@ -194,7 +193,6 @@ export default function RequisitarCNDScreen({ route, navigation }) {
 				}
 				setIsSubmitting(false);
 			} catch (error) {
-				console.log(error)
 				Alert.alert('Falha na comunicação com o servidor, verifique sua conexão com a Internet.');
 				setIsSubmitting(false);
 			}

@@ -22,7 +22,6 @@ export default function PodcastCard({ title, description, onPress, id, podcastUr
 
 	const downloadCallback = downloadProgress => {
 		const progress = downloadProgress.totalBytesWritten / downloadProgress.totalBytesExpectedToWrite;
-		console.log(progress)
 		setDownloadProgress(progress);
 	};
 
@@ -123,7 +122,6 @@ export default function PodcastCard({ title, description, onPress, id, podcastUr
 							);
 							try {
 								const { uri } = await downloadResumable.downloadAsync();
-								console.log('Finished downloading to ', uri);
 								dispatch(podcastsActions.fetchPodcasts());
 								setTimeout(() => setDownloadProgress(0), 2500)
 							} catch (e) {

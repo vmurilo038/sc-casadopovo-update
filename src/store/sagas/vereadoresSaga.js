@@ -12,12 +12,12 @@ export function* fetchVereadoresSaga() {
             }
         }
 
-        const response = yield call(api.get, '/wp-json/wp/v2/app-membro?per_page=50', config);        
+        const response = yield call(api.get, '/wp-json/wp/v2/app-membro?per_page=50', config);  
 
         yield put({
             type: Types.FETCH_VEREADORES_SUCCEEDED, 
             payload: {
-                vereadores: response.data
+                vereadores: response.data,
             }
         });
 

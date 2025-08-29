@@ -88,7 +88,6 @@ export default function VerificarCNDScreen({ route, navigation }) {
 							onPress={async () => {
 								setIsSubmitting(true)
 								const resp = await api.get(`/wp-json/wp/v2/app-gerar-link-cnd?protocolo=${protocolo.value}`);
-								console.log(resp.data)
 								if (resp.data && resp.data.link) {
 									Linking.openURL(`${baseURL}${resp.data.link}`);
 								} else {

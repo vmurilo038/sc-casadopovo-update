@@ -7,6 +7,7 @@ import { Ionicons } from '@expo/vector-icons';
 
 import camaraActions from '../store/ducks/camaraDuck';
 import vereadoresActions from '../store/ducks/vereadoresDuck';
+import legislaturasActions from '../store/ducks/legislaturasDuck';
 import ouvidoriaActions from '../store/ducks/ouvidoriaDuck';
 import { colors, strings, esicURL } from '../config/Constants';
 import MenuItem from '../components/MenuItem';
@@ -23,6 +24,7 @@ export default function MainMenuScreen({ navigation }) {
 	useEffect(() => {
 		dispatch(camaraActions.fetchCamara())
 		dispatch(vereadoresActions.fetchVereadores())
+		dispatch(legislaturasActions.fetchLegislaturas())
 		dispatch(ouvidoriaActions.fetchOuvidoria())
 	}, []);
 
@@ -112,9 +114,7 @@ export default function MainMenuScreen({ navigation }) {
 				<ScrollView>
 					<View style={{ display: 'flex', alignItems: 'center' }}>
 						<Image
-							source={{
-								uri: camara.meta_box ? camara.meta_box.logo[0].url : 'fallback'
-							}}
+							source={require('../../assets/logo-cmsga.png')}
 							resizeMode={'contain'}
 							style={{
 								width: 180,

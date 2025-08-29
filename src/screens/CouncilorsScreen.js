@@ -14,6 +14,8 @@ import globalStyles from './globalStyles';
 export default function CouncilorsScreen({ navigation }) {
 
 	const councilorsData = useSelector(state => state.vereadores.data);
+	const legislaturaAtual = useSelector(state => state.legislaturas.data);
+	const[vereadores, setVereadores] = useState()
 	const [collapsed, setCollapsed] = useState({});
 	const [legislatura, setlegislatura] = useState();
 	const [cargos, setcargos] = useState();
@@ -35,8 +37,9 @@ export default function CouncilorsScreen({ navigation }) {
 		const resp_partidos = await api.get("/wp-json/wp/v2/app-partido?per_page=50", config);
 		resp_partidos && setpartidos(resp_partidos.data);
 
-		
+		setVereadores(councilorsData.filter((itemVereador) => itemVereador.meta_box.legislatura == legislaturaAtual))
 	}
+
 
 	useEffect(() => { fetchcouncilors() }, []);
 	return (
@@ -63,11 +66,11 @@ export default function CouncilorsScreen({ navigation }) {
 						contentContainerStyle={globalStyles.contentContainerScrollView}
 						style={globalStyles.scrollView}
 					>
-						{councilorsData && (() => {
+						{vereadores && (() => {
 							const elements = [];
 
-							for (let index = 1; index < ( councilorsData.length + 1 ); index++) {
-								councilorsData?.map((vereador, idx) => {
+							for (let index = 1; index < ( vereadores.length + 1 ); index++) {
+								vereadores?.map((vereador, idx) => {
 									if(vereador.meta_box.ordem == index){
 										elements.push(
 											<View key={idx} style={globalStyles.itemContainer} >
@@ -235,7 +238,7 @@ export default function CouncilorsScreen({ navigation }) {
 								});					
 							}
 
-							councilorsData?.map((vereador, idx) => {
+							vereadores?.map((vereador, idx) => {
 								if(vereador.meta_box.ordem == ''){
 									elements.push(
 										<View key={idx} style={globalStyles.itemContainer} >

@@ -282,7 +282,6 @@ export default function OuvidoriaScreen(props) {
 				}
 				setIsSubmitting(false);
 			} catch (error) {
-				console.log(error)
 				Alert.alert('Falha na comunicação com o servidor, verifique sua conexão com a Internet.');
 				setIsSubmitting(false);
 			}

@@ -408,7 +408,6 @@ export default function AcoesDetailsScreen(props) {
 			
 									const newVotos = !votos ? {} : votos;
 									newVotos[acao.id] = response;
-									console.log(newVotos);
 									await AsyncStorage.setItem('votos', JSON.stringify(newVotos));
 									//setVotos(newVotos);
 									dispatch(acoesActions.getVotos());

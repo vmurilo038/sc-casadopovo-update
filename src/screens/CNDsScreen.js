@@ -169,7 +169,6 @@ export default function CNDsScreen({ route, navigation }) {
 												Linking.openURL(CND.meta_box.boleto[0].url);
 											} */
 											const resp = await api.get(`/wp-json/wp/v2/app-gerar-link-cnd?protocolo=${CND.meta_box.protocolo}`);
-											console.log(resp.data)
 											if (resp.data && resp.data.link) {
 												Linking.openURL(`${baseURL}${resp.data.link}`);
 											} else {
@@ -187,7 +186,6 @@ export default function CNDsScreen({ route, navigation }) {
 										<TouchableOpacity
 											onPress={() => {
 												if (CND.meta_box.boleto[0]) {
-													console.log(CND.meta_box.boleto[0].url)
 													Linking.openURL(CND.meta_box.boleto[0].url);
 												}
 											}}
@@ -360,7 +358,6 @@ export default function CNDsScreen({ route, navigation }) {
 												setDocument(null);
 												setVisible(false);
 											} catch (error) {
-												console.log(error.message)
 												Alert.alert("Falha ao enviar comprovante", 'Tivemos um problema ao enviar seu comprovante.');
 												setSendingComprovante(false);
 											}

@@ -22,7 +22,6 @@ export function* fetchCNDsSaga() {
 			for (let i = 0; i < protocols.length; i++) {
 
 				const resp = yield call(api.get, `/wp-json/wp/v2/app-emissao-de-cnd?slug=protocolo-${protocols[i]}`, config);
-				console.log(resp.status)
 				if (resp.data[0]) {
 					CNDsArray.push(resp.data[0]);
 					newProtocols.push(protocols[i]);

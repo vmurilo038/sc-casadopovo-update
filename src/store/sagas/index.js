@@ -3,6 +3,7 @@ import { Types as camaraTypes } from '../ducks/camaraDuck';
 import { Types as pontosTuristicosTypes } from '../ducks/pontosTuristicosDuck';
 import { Types as noticiasTypes } from '../ducks/noticiasDuck';
 import { Types as vereadoresTypes } from '../ducks/vereadoresDuck';
+import { Types as legislaturasTypes } from '../ducks/legislaturasDuck';
 import { Types as diarioOficialTypes } from '../ducks/diarioOficialDuck';
 import { Types as CNDsTypes } from '../ducks/CNDsDuck';
 import { Types as municipioTypes } from '../ducks/municipioDuck';
@@ -20,6 +21,7 @@ import { fetchMunicipioSaga } from '../sagas/municipioSaga';
 import { fetchAcoesSaga, getVotosSaga } from '../sagas/acoesSaga';
 import { fetchOuvidoriaSaga } from '../sagas/ouvidoriaSaga';
 import { fetchPodcastsSaga } from '../sagas/podcastsSaga';
+import { fetchLegislaturasSaga } from './legislaturasSaga';
 
 
 
@@ -29,6 +31,7 @@ export default function* root() {
         takeLatest(pontosTuristicosTypes.FETCH_PONTOS_TURISTICOS_SAGA, fetchPontosTuristicosSaga),
         takeLatest(noticiasTypes.FETCH_NOTICIAS_SAGA, fetchNoticiasSaga),
         takeLatest(vereadoresTypes.FETCH_VEREADORES_SAGA, fetchVereadoresSaga),
+        takeLatest(legislaturasTypes.FETCH_LEGISLATURAS_SAGA, fetchLegislaturasSaga),
         takeLatest(diarioOficialTypes.FETCH_DIARIO_OFICIAL_SAGA, fetchDiarioOficialSaga),
         takeLatest(CNDsTypes.FETCH_CNDs_SAGA, fetchCNDsSaga),
         takeLatest(municipioTypes.FETCH_MUNICIPIO_SAGA, fetchMunicipioSaga),

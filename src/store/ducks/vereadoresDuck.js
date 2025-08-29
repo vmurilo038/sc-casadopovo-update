@@ -17,6 +17,7 @@ export default Creators;
 
 const initalState = {
     data: [],
+    legislatura: {},
     loading: true,
     error: false
 };
@@ -32,6 +33,7 @@ export function vereadoresReducer(state = initalState, action) {
             return {
                 ...state,
                 data: action.payload.vereadores,
+                legislatura: action.payload.legislatura,
                 loading: false, error: false
             };
 
