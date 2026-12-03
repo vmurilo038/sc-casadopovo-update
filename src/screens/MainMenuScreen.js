@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from "react";
+
+import React, { useEffect } from "react";
 import {
   StyleSheet,
   Text,
   View,
-  Alert,
   Image,
   ScrollView,
   TouchableOpacity,
@@ -11,7 +11,7 @@ import {
   Dimensions,
   Linking,
 } from "react-native";
-import Constants from "expo-constants";
+
 import { useSelector, useDispatch } from "react-redux";
 import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
@@ -25,8 +25,6 @@ import CustomActivityIndicator from "../components/CustomActivityIndicator";
 import globalStyles from "./globalStyles";
 
 export default function MainMenuScreen({ navigation }) {
-  const camara = useSelector((state) => state.camara.data);
-  const ouvidoria = useSelector((state) => state.ouvidoria.data);
   const loading = useSelector((state) => state.camara.loading);
 
   const dispatch = useDispatch();
@@ -63,9 +61,7 @@ export default function MainMenuScreen({ navigation }) {
           }}
         >
           <TouchableOpacity
-            onPress={() => {
-              Linking.openURL(esicURL);
-            }}
+            onPress={() => Linking.openURL(esicURL)}
             style={{
               flexDirection: "row",
               alignItems: "center",
@@ -86,11 +82,11 @@ export default function MainMenuScreen({ navigation }) {
           </TouchableOpacity>
 
           <TouchableOpacity
-            onPress={() => {
+            onPress={() =>
               Linking.openURL(
-                "https://cmcaucaia.gdic.com.br/modulo/ouvidoria/login/1215590",
-              );
-            }}
+                "https://cmcaucaia.gdic.com.br/modulo/ouvidoria/login/1215590"
+              )
+            }
             style={{
               flexDirection: "row",
               alignItems: "center",
@@ -109,40 +105,12 @@ export default function MainMenuScreen({ navigation }) {
               Ouvidoria
             </Text>
           </TouchableOpacity>
-
-          {/* <TouchableOpacity
-						onPress={() => { navigation.navigate('EsicScreen') }}
-						style={{
-							flexDirection: 'row',
-							alignItems: 'center',
-							justifyContent: 'center'
-						}}
-					>
-						<Ionicons name="md-information-circle" size={30} color="#FFF" />
-						<Text
-							style={{ ...globalStyles.text, textAlign: 'left', marginLeft: 10, color: '#FFF' }}
-						>e-SIC</Text>
-					</TouchableOpacity>
-					<TouchableOpacity
-						onPress={() => { navigation.navigate('OuvidoriaScreen', { title: ouvidoria.title?.rendered }) }}
-						style={{
-							flexDirection: 'row',
-							alignItems: 'center',
-							justifyContent: 'center'
-						}}
-					>
-						<Ionicons name="ios-chatbubbles" size={30} color="#FFF" />
-						<Text
-							style={{ ...globalStyles.text, textAlign: 'left', marginLeft: 10, color: '#FFF' }}
-						>Ouvidoria</Text>
-					</TouchableOpacity> */}
         </View>
 
         <ScrollView>
           <View style={{ display: "flex", alignItems: "center" }}>
             <Image
-              source={require(`../../assets/splash.png`)}
-              //resizeMode={"contain"}
+              source={require("../../assets/splash.png")}
               style={{
                 width: 180,
                 height: 100,
@@ -150,6 +118,7 @@ export default function MainMenuScreen({ navigation }) {
                 marginBottom: 10,
               }}
             />
+
             <Text
               style={{
                 fontFamily: "Montserrat_400Regular",
@@ -158,8 +127,9 @@ export default function MainMenuScreen({ navigation }) {
                 textAlign: "center",
               }}
             >
-              {"CÂMARA MUNICIPAL DE"}
+              CÂMARA MUNICIPAL DE
             </Text>
+
             <Text
               style={{
                 fontFamily: "Montserrat_600SemiBold_Italic",
@@ -169,122 +139,112 @@ export default function MainMenuScreen({ navigation }) {
                 textAlign: "center",
               }}
             >
-              {"CAUCAIA"}
+              CAUCAIA
             </Text>
-            <View style={{ width: "100%", height: 10 }}></View>
+
+            <View style={{ width: "100%", height: 10 }} />
           </View>
+
           <View>
-            <View style={{ ...styles.container }}>
+            <View style={styles.container}>
               <View style={styles.menuContainer}>
                 <MenuItem
-                  onPress={() => {
-                    navigation.navigate("ChamberScreen");
-                  }}
-                  title={"Câmara"}
-                  iconSource={"FontAwesome5"}
-                  iconName={"university"}
-                />
-                <MenuItem
-                  onPress={() => {
-                    navigation.navigate("BoardDirectorsScreen");
-                  }}
-                  iconName={"user-tie"}
-                  iconSource={"FontAwesome5"}
-                  title={"Diretoria"}
-                />
-                <MenuItem
-                  onPress={() => {
-                    navigation.navigate("CouncilorsScreen");
-                  }}
-                  iconName={"users"}
-                  iconSource={"FontAwesome"}
-                  title={"Vereadores"}
+                  onPress={() => navigation.navigate("ChamberScreen")}
+                  title="Câmara"
+                  iconSource="FontAwesome5"
+                  iconName="university"
                 />
 
                 <MenuItem
-                  iconName={"map-marked-alt"}
-                  iconSource={"FontAwesome5"}
-                  title={"Município"}
-                  onPress={() => {
-                    navigation.navigate("CityScreen");
-                  }}
-                />
-                <MenuItem
-                  onPress={() => {
-                    navigation.navigate("PontosTuristicosScreen");
-                  }}
-                  iconName={"map"}
-                  iconSource={"Foundation"}
-                  title={"Turismo"}
-                />
-                <MenuItem
-                  onPress={() => {
-                    navigation.navigate("NoticiasScreen");
-                  }}
-                  iconName={"newspaper-o"}
-                  iconSource={"FontAwesome"}
-                  title={"Notícias"}
-                />
-                <MenuItem
-                  onPress={() => {
-                    navigation.navigate("AcoesScreen");
-                  }}
-                  iconName={"account-hard-hat"}
-                  iconSource={"MaterialCommunityIcons"}
-                  title={"Ações de Vereadores"}
-                />
-                <MenuItem
-                  onPress={() => {
-                    navigation.navigate("LRFScreen");
-                  }}
-                  iconName={"hammer"}
-                  iconSource={"FontAwesome5"}
-                  title={"LRF"}
-                />
-                <MenuItem
-                  onPress={() => {
-                    navigation.navigate("DiarioOficialScreen");
-                  }}
-                  iconName={"newsletter"}
-                  iconSource={"Entypo"}
-                  title={"Diário Oficial"}
+                  onPress={() => navigation.navigate("BoardDirectorsScreen")}
+                  iconName="user-tie"
+                  iconSource="FontAwesome5"
+                  title="Diretoria"
                 />
 
                 <MenuItem
-                  onPress={() => {
-                    navigation.navigate("ServicosScreen");
-                  }}
-                  iconName={"colours"}
-                  iconSource={"Entypo"}
-                  title={"Serviços"}
+                  onPress={() => navigation.navigate("CouncilorsScreen")}
+                  iconName="users"
+                  iconSource="FontAwesome"
+                  title="Vereadores"
                 />
+
                 <MenuItem
-                  onPress={() => {
-                    navigation.navigate("ServicesScreen");
-                  }}
-                  iconName={"email-newsletter"}
-                  iconSource={"MaterialCommunityIcons"}
-                  title={"Carta de Serviços"}
+                  iconName="map-marked-alt"
+                  iconSource="FontAwesome5"
+                  title="Município"
+                  onPress={() => navigation.navigate("CityScreen")}
                 />
-                {/* <MenuItem
-									onPress={() => {
-										Linking.openURL("https://sapl.saogoncalodoamarante.ce.leg.br/parlamentar/");
-									}}
-									iconName={"television"}
-									iconSource={"MaterialCommunityIcons"}
-									title={"TV Câmara"} /> */}
+
                 <MenuItem
-                  onPress={() => {
-                    navigation.navigate("PodcastScreen");
-                  }}
-                  iconName={"ios-mic"}
-                  iconSource={"Ionicons"}
+                  onPress={() => navigation.navigate("PontosTuristicosScreen")}
+                  iconName="map"
+                  iconSource="Foundation"
+                  title="Turismo"
+                />
+
+                <MenuItem
+                  onPress={() => navigation.navigate("NoticiasScreen")}
+                  iconName="newspaper-o"
+                  iconSource="FontAwesome"
+                  title="Notícias"
+                />
+
+                <MenuItem
+                  onPress={() => navigation.navigate("AcoesScreen")}
+                  iconName="account-hard-hat"
+                  iconSource="MaterialCommunityIcons"
+                  title="Ações de Vereadores"
+                />
+
+                <MenuItem
+                  onPress={() => navigation.navigate("LRFScreen")}
+                  iconName="hammer"
+                  iconSource="FontAwesome5"
+                  title="LRF"
+                />
+
+                <MenuItem
+                  onPress={() => navigation.navigate("DiarioOficialScreen")}
+                  iconName="newsletter"
+                  iconSource="Entypo"
+                  title="Diário Oficial"
+                />
+
+                <MenuItem
+                  onPress={() => navigation.navigate("ServicosScreen")}
+                  iconName="colours"
+                  iconSource="Entypo"
+                  title="Serviços"
+                />
+
+                <MenuItem
+                  onPress={() => navigation.navigate("ServicesScreen")}
+                  iconName="email-newsletter"
+                  iconSource="MaterialCommunityIcons"
+                  title="Carta de Serviços"
+                />
+
+                {/* Podcast antigo preservado para reutilização futura:
+                <MenuItem
+                  onPress={() => navigation.navigate("PodcastScreen")}
+                  iconName="ios-mic"
+                  iconSource="Ionicons"
                   title={`Podcast ${strings.townHallName}`}
+                />
+                */}
+
+                <MenuItem
+                  onPress={() => Linking.openURL('https://www.youtube.com/channel/UC7T04iwMJ4TVsTchIFK15uA')}
+                  iconName="tv"
+                  iconSource="FontAwesome"
+                  title="TV Câmara"
                 />
               </View>
             </View>
           </View>
         </ScrollView>
+
         <View
           style={{
             width: "100%",
@@ -299,13 +259,15 @@ export default function MainMenuScreen({ navigation }) {
               fontSize: 12,
             }}
           >
-            {"CÂMARA MUNICIPAL DE CAUCAIA"}
+            CÂMARA MUNICIPAL DE CAUCAIA
           </Text>
+
           <Text style={styles.footerText}>
-            {"R. Joaquim Bento Cavalcante, 620 - Grilo, Caucaia-CE, 61600-440"}
+            R. Joaquim Bento Cavalcante, 620 - Grilo, Caucaia-CE, 61600-440
           </Text>
+
           <Text style={styles.footerText}>
-            {"DE SEGUNDA A SEXTA "}
+            DE SEGUNDA A SEXTA
           </Text>
         </View>
       </LinearGradient>

@@ -1,441 +1,243 @@
-import React, { useEffect, useState } from 'react';
-import { StyleSheet, View, Text, ScrollView, RefreshControl, Linking, TouchableOpacity, ImageBackground } from 'react-native';
-import Collapsible from "react-native-collapsible";
-import { useSelector } from 'react-redux';
-import { Entypo, FontAwesome5 } from '@expo/vector-icons';
 
-import api from '../services/api';
-import { colors, strings, tokenPref } from '../config/Constants';
+import React, { useState } from 'react';
+import {
+    StyleSheet,
+    View,
+    Text,
+    ScrollView,
+    TouchableOpacity,
+    ImageBackground
+} from 'react-native';
+
+import Collapsible from 'react-native-collapsible';
+import { useSelector } from 'react-redux';
+
+import { colors, strings } from '../config/Constants';
 import Header from '../components/Header';
 import CloseSubheader from '../components/CloseSubheader';
 import globalStyles from './globalStyles';
 
-
 export default function CouncilorsScreen({ navigation }) {
+    const councilorsData = useSelector(
+        state => state.vereadores.data
+    );
 
-	const councilorsData = useSelector(state => state.vereadores.data);
-	const [collapsed, setCollapsed] = useState({});
-	const [legislatura, setlegislatura] = useState();
-	const [cargos, setcargos] = useState();
-	const [partidos, setpartidos] = useState();
-	
-	const fetchcouncilors = async () => {
-		const config = {
-            headers: {
-                'Authorization': `Basic ${tokenPref}`
-            }
-        }
+    const [collapsed, setCollapsed] = useState({});
 
-		const resp_legislatura = await api.get("/wp-json/wp/v2/app-legislatura?per_page=50", config);
-		resp_legislatura && setlegislatura(resp_legislatura.data);
+    const vereadores = Array.isArray(councilorsData)
+        ? councilorsData
+            .filter(vereador => vereador && vereador.nome)
+            .sort((a, b) => (a.ordem || 999) - (b.ordem || 999))
+        : [];
 
-		const resp_cargos = await api.get("/wp-json/wp/v2/app-cargos?per_page=50", config);
-		resp_cargos && setcargos(resp_cargos.data);
+    const alternarDetalhes = (id) => {
+        setCollapsed(prev => ({
+            ...prev,
+            [id]: !prev[id]
+        }));
+    };
 
-		const resp_partidos = await api.get("/wp-json/wp/v2/app-partido?per_page=50", config);
-		resp_partidos && setpartidos(resp_partidos.data);
+    const renderInformacao = (titulo, valor) => (
+        <View style={styles.infoContainer}>
+            <Text
+                style={[
+                    globalStyles.title,
+                    styles.infoTitulo
+                ]}
+            >
+                {titulo}
+            </Text>
 
-		
-	}
+            <Text
+                style={[
+                    globalStyles.text,
+                    styles.infoValor,
+                    { color: colors.dark || '#333' }
+                ]}
+            >
+                {valor || 'Não informado'}
+            </Text>
+        </View>
+    );
 
-	useEffect(() => { fetchcouncilors() }, []);
-	return (
-		<View style={globalStyles.container}>
-			<Header
-				title={strings.townHallName}
-				subtitle={strings.headerSubtitle}
-				titleColor={colors.primary}
-			/>
-			<ImageBackground
-				style={globalStyles.elevatedContent}
-				source={require('../../assets/background_image.png')}
-			>
-				<View
-					style={globalStyles.backgroundImageTransparency}
-				>
-					<CloseSubheader
-						onPress={() => {
-							navigation.goBack();
-						}}
-					/>
-					<ScrollView
-						showsVerticalScrollIndicator={false}
-						contentContainerStyle={globalStyles.contentContainerScrollView}
-						style={globalStyles.scrollView}
-					>
-						{councilorsData && (() => {
-							const elements = [];
+    return (
+        <View style={globalStyles.container}>
+            <Header
+                title={strings.townHallName}
+                subtitle={strings.headerSubtitle}
+                titleColor={colors.primary}
+            />
 
-							for (let index = 1; index < ( councilorsData.length + 1 ); index++) {
-								councilorsData?.map((vereador, idx) => {
-									if(vereador.meta_box.ordem == index){
-										elements.push(
-											<View key={idx} style={globalStyles.itemContainer} >
-												<View style={{ flexDirection: 'row', marginBottom: 18 }}>
-													<ImageBackground
-														source={{ uri: 
-															vereador.yoast_head_json.og_image && vereador.yoast_head_json.og_image[0].url
-														}}
-														resizeMode={'stretch'}
-														style={{
-															height: 160,
-															width: 120,
-															marginRight: 15,
-															justifyContent: 'flex-end'
-														}}
-													>
-													</ImageBackground>
-													<View style={{width: '100%'}} >
-														<Text
-															style={{ ...globalStyles.text, textAlign: 'left' }}
-															selectable={true}
-														>
-															{
-																cargos && cargos.find((item) => item.id == vereador.meta_box.cargo).title.rendered
-															}
-														</Text>
-														<Text
-															style={{ ...globalStyles.title, color: colors.dark, textAlign: 'left' }}
-															selectable={true}
-														>{vereador.title.rendered}</Text>
-																							
-														<View style={{ width: '60%', height: 1, backgroundColor: '#F5F5F5', marginTop: 8, marginBottom: 8 }} />
+            <ImageBackground
+                style={globalStyles.elevatedContent}
+                source={require('../../assets/background_image.png')}
+            >
+                <View style={globalStyles.backgroundImageTransparency}>
+                    <CloseSubheader
+                        onPress={() => navigation.goBack()}
+                    />
 
-														<Text
-															style={{ ...globalStyles.text, textAlign: 'left' }}
-															selectable={true}
-														>Partido:</Text>
-														<Text
-															style={{ ...globalStyles.title, color: colors.dark, textAlign: 'left' }}
-															selectable={true}
-														>
-															{
-																partidos && partidos.find((item) => item.id == vereador.meta_box.partido)?.meta_box.sigla
-															}
-														</Text>
-														<Text
-															style={{ ...globalStyles.text, textAlign: 'left', marginTop: 6 }}
-															selectable={true}
-														>Mandato:</Text>
-														<Text
-															style={{ ...globalStyles.title, color: colors.dark, textAlign: 'left' }}
-															selectable={true}
-														>
-															{
-																legislatura && legislatura.find((item) => item.id == vereador.meta_box.legislatura).meta_box.ano_inicio
-																+ " - " + 
-																legislatura.find((item) => item.id == vereador.meta_box.legislatura).meta_box.ano_fim
-															}
-														</Text>
-													</View>
-												</View>
+                    <ScrollView
+                        showsVerticalScrollIndicator={false}
+                        contentContainerStyle={globalStyles.contentContainerScrollView}
+                        style={globalStyles.scrollView}
+                    >
+                        {vereadores.map((vereador, index) => {
+                            const id = vereador.id ?? index;
+                            const aberto = Boolean(collapsed[id]);
 
-												<TouchableOpacity onPress={() => {
-													if (collapsed[idx]) {
-														setCollapsed({...collapsed, [idx]: !collapsed[idx]});
-													} else {
-														setCollapsed({...collapsed, [idx]: true});
-													}
-												}}>
-													{!collapsed[idx] ? <View
-														style={{...globalStyles.button, marginBottom: 10 }}
-													>
-														<Text
-															style={globalStyles.buttonText}
-														>ABRIR DETALHES</Text>
-													</View> : <View
-														style={{...globalStyles.button, marginBottom: 10 }}
-													>
-														<Text
-															style={globalStyles.buttonText}
-														>FECHAR DETALHES</Text>
-													</View>}
-												</TouchableOpacity>
-												
-												<Collapsible  collapsed={!collapsed[idx]}>
-													<View style={{ width: '100%', height: 1, backgroundColor: '#F5F5F5', marginTop: 5, marginBottom: 10 }} />
-													<View style={{width: '100%', display: 'flex', flexDirection: 'column'}} >
-														<Text
-															style={{ ...globalStyles.title, textAlign: 'left' }}
-															selectable={true}
-														>E-mail:</Text>
-														<Text
-															style={{ ...globalStyles.text, color: colors.dark, textAlign: 'left' }}
-															selectable={true}
-														>{
-															vereador.meta_box.email
-															?
-																<Text
-																	style={{ ...globalStyles.text, color: colors.dark, textAlign: 'left' }}
-																	selectable={true}
-																>{vereador.meta_box.email}</Text>
-															:
+                            return (
+                                <View
+                                    key={id}
+                                    style={globalStyles.itemContainer}
+                                >
+                                    <View style={styles.headerCard}>
+                                        <ImageBackground
+                                            source={
+                                                vereador.imagem
+                                                    ? { uri: vereador.imagem }
+                                                    : null
+                                            }
+                                            resizeMode="stretch"
+                                            style={styles.imagem}
+                                        />
 
-																<Text
-																	style={{ ...globalStyles.text, color: colors.dark, textAlign: 'left' }}
-																	selectable={true}
-																>Não informado</Text>
-														}</Text>
-														<Text
-															style={{ ...globalStyles.title, textAlign: 'left' }}
-															selectable={true}
-														>Telefone:</Text>
-														{
-															vereador.meta_box.telefones 
-															? 
-																<Text
-																	style={{ ...globalStyles.text, color: colors.dark, textAlign: 'left' }}
-																	selectable={true}
-																>{vereador.meta_box.telefones}</Text>
-															:
-																<Text
-																	style={{ ...globalStyles.text, color: colors.dark, textAlign: 'left' }}
-																	selectable={true}
-																>Não informado</Text>
-														}
-														<Text
-															style={{ ...globalStyles.title, textAlign: 'left' }}
-															selectable={true}
-														>Data de Nascimento:</Text>	
-														{
-															vereador.meta_box.data_nasc 
-															? 
-																<Text
-																	style={{ ...globalStyles.text, color: colors.dark, textAlign: 'left' }}
-																	selectable={true}
-																>{vereador.meta_box.data_nasc}</Text>
-															:
-																<Text
-																	style={{ ...globalStyles.text, color: colors.dark, textAlign: 'left' }}
-																	selectable={true}
-																>Não informado</Text>
-														}
-														<Text
-															style={{ ...globalStyles.title, textAlign: 'left' }}
-															selectable={true}
-														>Naturalidade:</Text>	
-														{
-															vereador.meta_box.naturalidade 
-															? 
-																<Text
-																	style={{ ...globalStyles.text, color: colors.dark, textAlign: 'left' }}
-																	selectable={true}
-																>{vereador.meta_box.naturalidade}</Text>
-															:
-																<Text
-																	style={{ ...globalStyles.text, color: colors.dark, textAlign: 'left' }}
-																	selectable={true}
-																>Não informado</Text>
-														}										
-													</View>	
-												</Collapsible>																		
-											</View>
-										);
-									}
-								});					
-							}
+                                        <View style={styles.dados}>
+                                            <Text
+                                                style={[
+                                                    globalStyles.title,
+                                                    styles.nome
+                                                ]}
+                                                selectable={true}
+                                            >
+                                                {vereador.nome}
+                                            </Text>
 
-							councilorsData?.map((vereador, idx) => {
-								if(vereador.meta_box.ordem == ''){
-									elements.push(
-										<View key={idx} style={globalStyles.itemContainer} >
-											<View style={{ flexDirection: 'row', marginBottom: 18 }}>
-												<ImageBackground
-													source={{ uri: 
-														vereador.yoast_head_json.og_image && vereador.yoast_head_json.og_image[0].url
-													}}
-													resizeMode={'stretch'}
-													style={{
-														height: 160,
-														width: 120,
-														marginRight: 15,
-														justifyContent: 'flex-end'
-													}}
-												>
-												</ImageBackground>
-												<View style={{width: '100%'}} >
-													<Text
-														style={{ ...globalStyles.text, textAlign: 'left' }}
-														selectable={true}
-													>
-														{
-															cargos && cargos.find((item) => item.id == vereador.meta_box.cargo).title.rendered
-														}
-													</Text>
-													<Text
-														style={{ ...globalStyles.title, color: colors.dark, textAlign: 'left' }}
-														selectable={true}
-													>{vereador.title.rendered}</Text>
-																						
-													<View style={{ width: '60%', height: 1, backgroundColor: '#F5F5F5', marginTop: 8, marginBottom: 8 }} />
+                                            {renderInformacao(
+                                                'Partido:',
+                                                vereador.partido
+                                            )}
 
-													<Text
-														style={{ ...globalStyles.text, textAlign: 'left' }}
-														selectable={true}
-													>Partido:</Text>
-													<Text
-														style={{ ...globalStyles.title, color: colors.dark, textAlign: 'left' }}
-														selectable={true}
-													>
-														{
-															partidos && partidos.find((item) => item.id == vereador.meta_box.partido)?.meta_box.sigla
-														}
-													</Text>
-													<Text
-														style={{ ...globalStyles.text, textAlign: 'left', marginTop: 6 }}
-														selectable={true}
-													>Mandato:</Text>
-													<Text
-														style={{ ...globalStyles.title, color: colors.dark, textAlign: 'left' }}
-														selectable={true}
-													>
-														{
-															legislatura && legislatura.find((item) => item.id == vereador.meta_box.legislatura).meta_box.ano_inicio
-															+ " - " + 
-															legislatura.find((item) => item.id == vereador.meta_box.legislatura).meta_box.ano_fim
-														}
-													</Text>
-												</View>
-											</View>
+                                            {renderInformacao(
+                                                'Cargo:',
+                                                vereador.cargo
+                                            )}
 
-											<TouchableOpacity onPress={() => {
-												if (collapsed[idx]) {
-													setCollapsed({...collapsed, [idx]: !collapsed[idx]});
-												} else {
-													setCollapsed({...collapsed, [idx]: true});
-												}
-											}}>
-												{!collapsed[idx] ? <View
-													style={{...globalStyles.button, marginBottom: 10 }}
-												>
-													<Text
-														style={globalStyles.buttonText}
-													>ABRIR DETALHES</Text>
-												</View> : <View
-													style={{...globalStyles.button, marginBottom: 10 }}
-												>
-													<Text
-														style={globalStyles.buttonText}
-													>FECHAR DETALHES</Text>
-												</View>}
-											</TouchableOpacity>
-											
-											<Collapsible  collapsed={!collapsed[idx]}>
-												<View style={{ width: '100%', height: 1, backgroundColor: '#F5F5F5', marginTop: 5, marginBottom: 10 }} />
-												<View style={{width: '100%', display: 'flex', flexDirection: ''}} >
-													<Text
-														style={{ ...globalStyles.title, textAlign: 'left' }}
-														selectable={true}
-													>E-mail:</Text>
-													<Text
-														style={{ ...globalStyles.text, color: colors.dark, textAlign: 'left' }}
-														selectable={true}
-													>{
-														vereador.meta_box.email
-														?
-															<Text
-																style={{ ...globalStyles.text, color: colors.dark, textAlign: 'left' }}
-																selectable={true}
-															>{vereador.meta_box.email}</Text>
-														:
+                                            {renderInformacao(
+                                                'Mandato:',
+                                                vereador.legislatura
+                                            )}
+                                        </View>
+                                    </View>
 
-															<Text
-																style={{ ...globalStyles.text, color: colors.dark, textAlign: 'left' }}
-																selectable={true}
-															>Não informado</Text>
-													}</Text>
-													<Text
-														style={{ ...globalStyles.title, textAlign: 'left' }}
-														selectable={true}
-													>Telefone:</Text>
-													{
-														vereador.meta_box.telefones 
-														? 
-															<Text
-																style={{ ...globalStyles.text, color: colors.dark, textAlign: 'left' }}
-																selectable={true}
-															>{vereador.meta_box.telefones}</Text>
-														:
-															<Text
-																style={{ ...globalStyles.text, color: colors.dark, textAlign: 'left' }}
-																selectable={true}
-															>Não informado</Text>
-													}	
-													<Text
-														style={{ ...globalStyles.title, textAlign: 'left' }}
-														selectable={true}
-													>Data de Nascimento:</Text>	
-													{
-														vereador.meta_box.data_nasc 
-														? 
-															<Text
-																style={{ ...globalStyles.text, color: colors.dark, textAlign: 'left' }}
-																selectable={true}
-															>{vereador.meta_box.data_nasc}</Text>
-														:
-															<Text
-																style={{ ...globalStyles.text, color: colors.dark, textAlign: 'left' }}
-																selectable={true}
-															>Não informado</Text>
-													}
-													<Text
-														style={{ ...globalStyles.title, textAlign: 'left' }}
-														selectable={true}
-													>Naturalidade:</Text>	
-													{
-														vereador.meta_box.naturalidade 
-														? 
-															<Text
-																style={{ ...globalStyles.text, color: colors.dark, textAlign: 'left' }}
-																selectable={true}
-															>{vereador.meta_box.naturalidade}</Text>
-														:
-															<Text
-																style={{ ...globalStyles.text, color: colors.dark, textAlign: 'left' }}
-																selectable={true}
-															>Não informado</Text>
-													}	
-												</View>	
-											</Collapsible>																		
-										</View>
-									);
-								}
-							});
+                                    <TouchableOpacity
+                                        onPress={() => alternarDetalhes(id)}
+                                    >
+                                        <View
+                                            style={[
+                                                globalStyles.button,
+                                                { marginBottom: 10 }
+                                            ]}
+                                        >
+                                            <Text style={globalStyles.buttonText}>
+                                                {aberto
+                                                    ? 'FECHAR DETALHES'
+                                                    : 'ABRIR DETALHES'}
+                                            </Text>
+                                        </View>
+                                    </TouchableOpacity>
 
-							return elements;
-						})()}
-					</ScrollView>
-				</View>
-			</ImageBackground>
-		</View>
-	);
+                                    <Collapsible collapsed={!aberto}>
+                                        <View style={styles.divisor} />
+
+                                        {renderInformacao(
+                                            'E-mail:',
+                                            vereador.email
+                                        )}
+
+                                        {renderInformacao(
+                                            'Telefone:',
+                                            vereador.telefone
+                                        )}
+
+                                        {renderInformacao(
+                                            'Data de Nascimento:',
+                                            vereador.dataNascimento
+                                        )}
+
+                                        {renderInformacao(
+                                            'Naturalidade:',
+                                            vereador.naturalidade
+                                        )}
+
+                                        {renderInformacao(
+                                            'Legislatura:',
+                                            vereador.legislatura
+                                        )}
+
+                                        {renderInformacao(
+                                            'Nome completo:',
+                                            vereador.nomeCompleto ||
+                                            vereador.apiData?.nome_completo ||
+                                            vereador.nome
+                                        )}
+
+                                        {renderInformacao(
+                                            'Biografia:',
+                                            vereador.biografia ||
+                                            vereador.apiData?.biografia
+                                        )}
+                                    </Collapsible>
+                                </View>
+                            );
+                        })}
+
+                        {vereadores.length === 0 && (
+                            <View style={globalStyles.itemContainer}>
+                                <Text style={globalStyles.text}>
+                                    Nenhum vereador encontrado.
+                                </Text>
+                            </View>
+                        )}
+                    </ScrollView>
+                </View>
+            </ImageBackground>
+        </View>
+    );
 }
 
 const styles = StyleSheet.create({
-	container: {
-		flex: 1,
-		width: '100%',
-		backgroundColor: colors.backgroudColor,
-		alignItems: 'center',
-		justifyContent: 'flex-start',
-	},
-	title: {
-		fontSize: 16,
-		textAlign: 'center',
-		marginTop: 10,
-		fontWeight: 'bold',
-		color: colors.primary
-	},
-	text: {
-		fontSize: 16,
-		textAlign: 'left',
-		marginTop: 10,
-	},
-	itemContainer: {
-		justifyContent: 'center',
-		borderWidth: 1,
-		borderColor: colors.secondary,
-		padding: 30,
-		marginBottom: 10
-	}
+    headerCard: {
+        flexDirection: 'row',
+        marginBottom: 18
+    },
+    imagem: {
+        height: 160,
+        width: 120,
+        marginRight: 15,
+        backgroundColor: '#E5E5E5'
+    },
+    dados: {
+        flex: 1
+    },
+    nome: {
+        textAlign: 'left'
+    },
+    infoContainer: {
+        width: '100%',
+        marginBottom: 8
+    },
+    infoTitulo: {
+        textAlign: 'left'
+    },
+    infoValor: {
+        textAlign: 'left'
+    },
+    divisor: {
+        width: '100%',
+        height: 1,
+        backgroundColor: '#F5F5F5',
+        marginTop: 5,
+        marginBottom: 10
+    }
 });

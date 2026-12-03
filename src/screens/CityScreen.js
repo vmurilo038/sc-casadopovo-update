@@ -1,138 +1,144 @@
-import React, { useEffect, useState } from 'react';
-import { StyleSheet, Text, View, ScrollView, Dimensions, useWindowDimensions, ImageBackground, Linking, TouchableOpacity } from 'react-native';
-import api from '../services/api';
-import HTML from 'react-native-render-html';
-import { Entypo } from '@expo/vector-icons';
-import { useSelector, useDispatch } from 'react-redux';
+
+import React from 'react';
+import {
+    StyleSheet,
+    View,
+    Text,
+    ImageBackground
+} from 'react-native';
+
+import { WebView } from 'react-native-webview';
 
 import { colors, strings } from '../config/Constants';
 import Header from '../components/Header';
 import CloseSubheader from '../components/CloseSubheader';
-import CustomActivityIndicator from '../components/CustomActivityIndicator';
 import globalStyles from './globalStyles';
-import municipioActions from '../store/ducks/municipioDuck';
 
+const mapaHTML = `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 
-export default function MainMenuScreen({ navigation }) {
-	const municipio = useSelector(state => state.municipio.data);
-	const loading = useSelector(state => state.municipio.loading);
-	const error = useSelector(state => state.municipio.error);
-	const dispatch = useDispatch();
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
 
-	const windowWidth = useWindowDimensions().width;
-	
-	useEffect(() => { dispatch(municipioActions.fetchMunicipio()) }, []);
-	return (
-		<View style={globalStyles.container}>
-			<Header
-				title={strings.townHallName}
-				subtitle={strings.headerSubtitle}
-				titleColor={colors.primary}
-			/>
-			<ImageBackground
-				style={globalStyles.elevatedContent}
-				source={require('../../assets/background_image.png')}
-			>
-				<View
-					style={globalStyles.backgroundImageTransparency}
-				>
-					<CloseSubheader
-						onPress={() => {
-							navigation.goBack();
-						}}
-					/>
-					{!loading ? <ScrollView
-						showsVerticalScrollIndicator={false}
-						style={{ flex: 1, padding: 10 , paddingTop: 0}}
-					>
-						{!error && <View
-							style={globalStyles.itemContainer}
-						>
-							<Text
-								style={{ ...globalStyles.title, fontSize: 20, marginBottom: 10 }}
-							>{municipio?.title?.rendered}</Text>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
 
-							<TouchableOpacity
-								activeOpacity={0.8}
-								style={{
-									...globalStyles.button,
-									marginBottom: 10
-								}}
-								onPress={async () => {
-									try {
-										if(municipio?.meta_box['gr-municipio'].googlemaps){
-											const supported = await Linking.canOpenURL(municipio?.meta_box['gr-municipio'].googlemaps);
+        html, body, #map {
+            width: 100%;
+            height: 100%;
+        }
 
-											if (supported) {
-												await Linking.openURL(municipio?.meta_box['gr-municipio'].googlemaps);
-											} else {
-												Alert.alert("Erro ao abrir", "Tivemos um problema ao abrir o mapa.")
-											}
-										}else{
-											Alert.alert("Localização indisponível")
-										}
-									} catch (err) {
-										console.log(err.message)
-									}
-								}}
-							>
-								<Entypo name="location" size={24} color={globalStyles.buttonText.color} />
-							</TouchableOpacity>
+        .leaflet-popup-content {
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+        }
+    </style>
+</head>
 
-							{!!municipio?.meta_box['gr-municipio'].municipio_historia && <HTML
-								tagsStyles={{
-									p: { fontFamily: 'Montserrat_400Regular', marginBottom: 10 },
-									b: { fontFamily: 'Montserrat_600SemiBold_Italic' },
-								}}
+<body>
+    <div id="map"></div>
 
-								source={{ html: municipio?.meta_box['gr-municipio'].municipio_historia.replace(/<center>(.*?)<\/center>/g, '$1') }} 
-								contentWidth={windowWidth} 
-								ignoredDomTags={['center']}
-							  />
-							}
-						</View>}
-					</ScrollView> : <CustomActivityIndicator />}
-				</View>
-			</ImageBackground>
-		</View>
-	);
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+        // Coordenadas aproximadas da Câmara Municipal de Caucaia
+        const camara = [-3.7327, -38.6619];
+
+        const map = L.map('map').setView(camara, 17);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap'
+        }).addTo(map);
+
+        L.marker(camara)
+            .addTo(map)
+            .bindPopup(
+                '<strong>Câmara Municipal de Caucaia</strong><br>' +
+                'Rua Joaquim Bento Cavalcante, 620 - Grilo, Caucaia - CE'
+            )
+            .openPopup();
+    </script>
+</body>
+</html>
+`;
+
+export default function CityScreen({ navigation }) {
+    return (
+        <View style={globalStyles.container}>
+            <Header
+                title={strings.townHallName}
+                subtitle={strings.headerSubtitle}
+                titleColor={colors.primary}
+            />
+
+            <ImageBackground
+                style={globalStyles.elevatedContent}
+                source={require('../../assets/background_image.png')}
+            >
+                <View style={globalStyles.backgroundImageTransparency}>
+                    <CloseSubheader
+                        onPress={() => navigation.goBack()}
+                    />
+
+                    <View style={styles.container}>
+                        <Text style={styles.title}>
+                            Câmara Municipal de Caucaia
+                        </Text>
+
+                        <Text style={styles.address}>
+                            Rua Joaquim Bento Cavalcante, 620 - Grilo,
+                            Caucaia - CE
+                        </Text>
+
+                        <View style={styles.mapContainer}>
+                            <WebView
+                                originWhitelist={['*']}
+                                source={{ html: mapaHTML }}
+                                javaScriptEnabled={true}
+                                domStorageEnabled={true}
+                                style={styles.map}
+                                mixedContentMode="always"
+                            />
+                        </View>
+                    </View>
+                </View>
+            </ImageBackground>
+        </View>
+    );
 }
 
 const styles = StyleSheet.create({
-	container: {
-		flex: 1,
-		backgroundColor: colors.backgroudColor,
-		alignItems: 'center',
-		justifyContent: 'flex-start',
-		//padding: 10,
-	},
-	menuContainer: {
-		flexDirection: 'row',
-		width: '100%',
-	},
-	text: {
-		textAlign: 'justify'
-	},
-	title: {
-		fontWeight: 'bold',
-		fontSize: 14,
-		marginVertical: 10
-	},
-	cityName: {
-		fontWeight: 'bold',
-		fontSize: 16,
-		marginVertical: 10,
-		textAlign: 'center'
-	},
-	itemContainer: {
-		width: '100%',
-		alignItems: 'flex-start',
-		justifyContent: 'center',
-		borderBottomWidth: 5,
-		borderColor: '#DDD',
-		borderRadius: 8,
-		padding: 10,
-		backgroundColor: '#FFF',
-		marginBottom: 20
-	}
+    container: {
+        flex: 1,
+        padding: 12
+    },
+    title: {
+        fontSize: 20,
+        fontWeight: 'bold',
+        color: colors.primary,
+        marginBottom: 6
+    },
+    address: {
+        fontSize: 13,
+        color: '#666',
+        marginBottom: 12
+    },
+    mapContainer: {
+        flex: 1,
+        overflow: 'hidden',
+        borderRadius: 10,
+        backgroundColor: '#EEEEEE'
+    },
+    map: {
+        flex: 1
+    }
 });

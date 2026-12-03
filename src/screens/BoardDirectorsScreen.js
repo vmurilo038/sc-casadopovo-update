@@ -1,259 +1,243 @@
-import React, { useEffect, useState } from 'react';
-import { StyleSheet, View, Text, ScrollView, RefreshControl, Linking, TouchableOpacity, ImageBackground } from 'react-native';
-import Collapsible from "react-native-collapsible";
-import { useSelector } from 'react-redux';
-import { Entypo, FontAwesome5 } from '@expo/vector-icons';
 
-import api from '../services/api';
-import { colors, strings, tokenPref } from '../config/Constants';
+import React, { useState } from 'react';
+import {
+    StyleSheet,
+    View,
+    Text,
+    ScrollView,
+    TouchableOpacity,
+    ImageBackground
+} from 'react-native';
+
+import Collapsible from 'react-native-collapsible';
+import { useSelector } from 'react-redux';
+
+import { colors, strings } from '../config/Constants';
 import Header from '../components/Header';
 import CloseSubheader from '../components/CloseSubheader';
 import globalStyles from './globalStyles';
 
-
 export default function BoardDirectorsScreen({ navigation }) {
+    const councilorsData = useSelector(
+        state => state.vereadores.data
+    );
 
-	const councilorsData = useSelector(state => state.vereadores.data);
-	const [collapsed, setCollapsed] = useState({});
-	const [legislatura, setlegislatura] = useState();
-	const [cargos, setcargos] = useState();
-	const [partidos, setpartidos] = useState();
+    const [collapsed, setCollapsed] = useState({});
 
-	/* console.log(councilorsData[0].meta_box); */
-	
-	const fetchcouncilors = async () => {
-		const config = {
-            headers: {
-                'Authorization': `Basic ${tokenPref}`
-            }
-        }
+    // Exibe somente os vereadores que fazem parte da diretoria.
+    const vereadores = Array.isArray(councilorsData)
+        ? councilorsData
+            .filter(vereador =>
+                vereador &&
+                vereador.nome &&
+                vereador.diretoria === true
+            )
+            .sort((a, b) => (a.ordem || 999) - (b.ordem || 999))
+        : [];
 
-		const resp_legislatura = await api.get('/wp-json/wp/v2/app-legislatura?per_page=50', config);
-		resp_legislatura && setlegislatura(resp_legislatura.data);
+    const alternarDetalhes = (id) => {
+        setCollapsed(prev => ({
+            ...prev,
+            [id]: !prev[id]
+        }));
+    };
 
-		const resp_cargos = await api.get('/wp-json/wp/v2/app-cargos?per_page=50', config);
-		resp_cargos && setcargos(resp_cargos.data);
+    const renderInformacao = (titulo, valor) => (
+        <View style={styles.infoContainer}>
+            <Text
+                style={[
+                    globalStyles.title,
+                    styles.infoTitulo
+                ]}
+            >
+                {titulo}
+            </Text>
 
-		const resp_partidos = await api.get('/wp-json/wp/v2/app-partido?per_page=50', config);
-		resp_partidos && setpartidos(resp_partidos.data);
+            <Text
+                style={[
+                    globalStyles.text,
+                    styles.infoValor,
+                    { color: colors.dark || '#333' }
+                ]}
+            >
+                {valor || 'Não informado'}
+            </Text>
+        </View>
+    );
 
-		
-	}
+    return (
+        <View style={globalStyles.container}>
+            <Header
+                title={strings.townHallName}
+                subtitle={strings.headerSubtitle}
+                titleColor={colors.primary}
+            />
 
-	useEffect(() => { fetchcouncilors() }, []);
-	return (
-		<View style={globalStyles.container}>
-			<Header
-				title={strings.townHallName}
-				subtitle={strings.headerSubtitle}
-				titleColor={colors.primary}
-			/>
-			<ImageBackground
-				style={globalStyles.elevatedContent}
-				source={require('../../assets/background_image.png')}
-			>
-				<View
-					style={globalStyles.backgroundImageTransparency}
-				>
-					<CloseSubheader
-						onPress={() => {
-							navigation.goBack();
-						}}
-					/>
-					<ScrollView
-						showsVerticalScrollIndicator={false}
-						contentContainerStyle={globalStyles.contentContainerScrollView}
-						style={globalStyles.scrollView}
-					>
-						{councilorsData && (() => {
-							const elements = [];
+            <ImageBackground
+                style={globalStyles.elevatedContent}
+                source={require('../../assets/background_image.png')}
+            >
+                <View style={globalStyles.backgroundImageTransparency}>
+                    <CloseSubheader
+                        onPress={() => navigation.goBack()}
+                    />
 
-							for (let index = 1; index < ( councilorsData.length + 1 ); index++) {
-								councilorsData?.map((vereador, idx) => {
-									if(vereador.meta_box.ordem == index){
-										elements.push(
-											<View key={idx} style={globalStyles.itemContainer} >
-												<View style={{ flexDirection: 'row', marginBottom: 18 }}>
-													<ImageBackground
-														source={{ uri: 
-															vereador.yoast_head_json.og_image && vereador.yoast_head_json.og_image[0].url
-														}}
-														resizeMode={'stretch'}
-														style={{
-															height: 160,
-															width: 120,
-															marginRight: 15,
-															justifyContent: 'flex-end'
-														}}
-													>
-													</ImageBackground>
-													<View style={{width: '100%', display: 'flex', flexDirection: ''}} >
-														<Text
-															style={{ ...globalStyles.title, textAlign: 'left' }}
-															selectable={true}
-														>E-mail:</Text>
-														<Text
-															style={{ ...globalStyles.text, color: colors.dark, textAlign: 'left' }}
-															selectable={true}
-														>{
-															vereador.meta_box.email
-															?
-																<Text
-																	style={{ ...globalStyles.text, color: colors.dark, textAlign: 'left' }}
-																	selectable={true}
-																>{vereador.meta_box.email}</Text>
-															:
+                    <ScrollView
+                        showsVerticalScrollIndicator={false}
+                        contentContainerStyle={globalStyles.contentContainerScrollView}
+                        style={globalStyles.scrollView}
+                    >
+                        {vereadores.map((vereador, index) => {
+                            const id = vereador.id ?? index;
+                            const aberto = Boolean(collapsed[id]);
 
-																<Text
-																	style={{ ...globalStyles.text, color: colors.dark, textAlign: 'left' }}
-																	selectable={true}
-																>Não informado</Text>
-														}</Text>
-														<Text
-															style={{ ...globalStyles.title, textAlign: 'left' }}
-															selectable={true}
-														>Telefone:</Text>
-														{
-															vereador.meta_box.telefones 
-															? 
-																<Text
-																	style={{ ...globalStyles.text, color: colors.dark, textAlign: 'left' }}
-																	selectable={true}
-																>{vereador.meta_box.telefones}</Text>
-															:
-																<Text
-																	style={{ ...globalStyles.text, color: colors.dark, textAlign: 'left' }}
-																	selectable={true}
-																>Não informado</Text>
-														}	
-														<Text
-															style={{ ...globalStyles.title, textAlign: 'left' }}
-															selectable={true}
-														>Data de Nascimento:</Text>	
-														{
-															vereador.meta_box.data_nasc 
-															? 
-																<Text
-																	style={{ ...globalStyles.text, color: colors.dark, textAlign: 'left' }}
-																	selectable={true}
-																>{vereador.meta_box.data_nasc}</Text>
-															:
-																<Text
-																	style={{ ...globalStyles.text, color: colors.dark, textAlign: 'left' }}
-																	selectable={true}
-																>Não informado</Text>
-														}
-														<Text
-															style={{ ...globalStyles.title, textAlign: 'left' }}
-															selectable={true}
-														>Naturalidade:</Text>	
-														{
-															vereador.meta_box.naturalidade 
-															? 
-																<Text
-																	style={{ ...globalStyles.text, color: colors.dark, textAlign: 'left', width: 198 }}
-																	selectable={true}
-																>{vereador.meta_box.naturalidade}</Text>
-															:
-																<Text
-																	style={{ ...globalStyles.text, color: colors.dark, textAlign: 'left' }}
-																	selectable={true}
-																>Não informado</Text>
-														}	
-													</View>	
-												</View>
+                            return (
+                                <View
+                                    key={id}
+                                    style={globalStyles.itemContainer}
+                                >
+                                    <View style={styles.headerCard}>
+                                        <ImageBackground
+                                            source={
+                                                vereador.imagem
+                                                    ? { uri: vereador.imagem }
+                                                    : null
+                                            }
+                                            resizeMode="cover"
+                                            style={styles.imagem}
+                                        />
 
-												<TouchableOpacity onPress={() => {
-													if (collapsed[idx]) {
-														setCollapsed({...collapsed, [idx]: !collapsed[idx]});
-													} else {
-														setCollapsed({...collapsed, [idx]: true});
-													}
-												}}>
-													{!collapsed[idx] ? <View
-														style={{...globalStyles.button, marginBottom: 10 }}
-													>
-														<Text
-															style={globalStyles.buttonText}
-														>ABRIR DETALHES</Text>
-													</View> : <View
-														style={{...globalStyles.button, marginBottom: 10 }}
-													>
-														<Text
-															style={globalStyles.buttonText}
-														>FECHAR DETALHES</Text>
-													</View>}
-												</TouchableOpacity>
-												
-												<Collapsible  collapsed={!collapsed[idx]}>
-													<View style={{ width: '100%', height: 1, backgroundColor: '#F5F5F5', marginTop: 5, marginBottom: 10 }} />
-													<View style={{width: '100%', display: 'flex', flexDirection: 'column'}} >
-														<Text
-															style={{ ...globalStyles.title, textAlign: 'left' }}
-															selectable={true}
-														>E-mail:</Text>
-														<Text
-															style={{ ...globalStyles.text, color: colors.dark, textAlign: 'left' }}
-															selectable={true}
-														>{
-															vereador.meta_box.email
-															?
-																<Text
-																	style={{ ...globalStyles.text, color: colors.dark, textAlign: 'left' }}
-																	selectable={true}
-																>{vereador.meta_box.email}</Text>
-															:
-																<Text
-																	style={{ ...globalStyles.text, color: colors.dark, textAlign: 'left' }}
-																	selectable={true}
-																>Não informado</Text>
-														}</Text>
-														<Text
-															style={{ ...globalStyles.title, textAlign: 'left' }}
-															selectable={true}
-														>Telefone:</Text>
-														{
-															vereador.meta_box.telefones 
-															? 
-																<Text
-																	style={{ ...globalStyles.text, color: colors.dark, textAlign: 'left' }}
-																	selectable={true}
-																>{vereador.meta_box.telefones}</Text>
-															:
-																<Text
-																	style={{ ...globalStyles.text, color: colors.dark, textAlign: 'left' }}
-																	selectable={true}
-																>Não informado</Text>
-														}
-														<Text
-															style={{ ...globalStyles.title, textAlign: 'left' }}
-															selectable={true}
-														>Data de Nascimento:</Text>
-														<Text
-															style={{ ...globalStyles.text, color: colors.dark, textAlign: 'left' }}
-															selectable={true}
-														>{vereador.meta_box.data_nasc}</Text>	
-														<Text
-															style={{ ...globalStyles.title, textAlign: 'left' }}
-															selectable={true}
-														>Naturalidade:</Text>
-														<Text
-															style={{ ...globalStyles.text, color: colors.dark, textAlign: 'left' }}
-															selectable={true}
-														>{vereador.meta_box.naturalidade}</Text>											
-													</View>	
-												</Collapsible>																		
-											</View>
-										);
-									}
-								});					
-							}
+                                        <View style={styles.dados}>
+                                            <Text
+                                                style={[
+                                                    globalStyles.title,
+                                                    styles.nome
+                                                ]}
+                                            >
+                                                {vereador.nome}
+                                            </Text>
 
-							return elements;
-						})()}
-					</ScrollView>
-				</View>
-			</ImageBackground>
-		</View>
-	);
+                                            {renderInformacao(
+                                                'Partido:',
+                                                vereador.partido
+                                            )}
+
+                                            {renderInformacao(
+                                                'Cargo:',
+                                                vereador.cargo
+                                            )}
+                                        </View>
+                                    </View>
+
+                                    <TouchableOpacity
+                                        onPress={() => alternarDetalhes(id)}
+                                    >
+                                        <View
+                                            style={[
+                                                globalStyles.button,
+                                                { marginBottom: 10 }
+                                            ]}
+                                        >
+                                            <Text style={globalStyles.buttonText}>
+                                                {aberto
+                                                    ? 'FECHAR DETALHES'
+                                                    : 'ABRIR DETALHES'}
+                                            </Text>
+                                        </View>
+                                    </TouchableOpacity>
+
+                                    <Collapsible collapsed={!aberto}>
+                                        <View style={styles.divisor} />
+
+                                        {renderInformacao(
+                                            'E-mail:',
+                                            vereador.email
+                                        )}
+
+                                        {renderInformacao(
+                                            'Telefone:',
+                                            vereador.telefone
+                                        )}
+
+                                        {renderInformacao(
+                                            'Data de Nascimento:',
+                                            vereador.dataNascimento
+                                        )}
+
+                                        {renderInformacao(
+                                            'Naturalidade:',
+                                            vereador.naturalidade
+                                        )}
+
+                                        {renderInformacao(
+                                            'Legislatura:',
+                                            vereador.legislatura
+                                        )}
+
+                                        {renderInformacao(
+                                            'Nome completo:',
+                                            vereador.nomeCompleto ||
+                                            vereador.apiData?.nome_completo ||
+                                            vereador.nome
+                                        )}
+
+                                        {renderInformacao(
+                                            'Biografia:',
+                                            vereador.biografia ||
+                                            vereador.apiData?.biografia
+                                        )}
+                                    </Collapsible>
+                                </View>
+                            );
+                        })}
+
+                        {vereadores.length === 0 && (
+                            <View style={globalStyles.itemContainer}>
+                                <Text style={globalStyles.text}>
+                                    Nenhum membro da diretoria encontrado.
+                                </Text>
+                            </View>
+                        )}
+                    </ScrollView>
+                </View>
+            </ImageBackground>
+        </View>
+    );
 }
+
+const styles = StyleSheet.create({
+    headerCard: {
+        flexDirection: 'row',
+        marginBottom: 18
+    },
+    imagem: {
+        height: 160,
+        width: 120,
+        marginRight: 15,
+        backgroundColor: '#E5E5E5',
+        justifyContent: 'flex-end'
+    },
+    dados: {
+        flex: 1
+    },
+    nome: {
+        textAlign: 'left'
+    },
+    infoContainer: {
+        width: '100%',
+        marginBottom: 8
+    },
+    infoTitulo: {
+        textAlign: 'left'
+    },
+    infoValor: {
+        textAlign: 'left'
+    },
+    divisor: {
+        width: '100%',
+        height: 1,
+        backgroundColor: '#F5F5F5',
+        marginTop: 5,
+        marginBottom: 10
+    }
+});

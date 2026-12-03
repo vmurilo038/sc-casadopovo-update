@@ -1,0 +1,251 @@
+﻿{
+    "id":  434,
+    "date":  "2025-01-21T09:53:48",
+    "date_gmt":  "2025-01-21T12:53:48",
+    "guid":  {
+                 "rendered":  "https://cmcaucaia.ce.gov.br/novo/?page_id=434"
+             },
+    "modified":  "2025-02-11T14:13:56",
+    "modified_gmt":  "2025-02-11T17:13:56",
+    "slug":  "mesa-diretora",
+    "status":  "publish",
+    "type":  "page",
+    "link":  "https://cmcaucaia.ce.gov.br/mesa-diretora/",
+    "title":  {
+                  "rendered":  "Mesa Diretora"
+              },
+    "content":  {
+                    "rendered":  "\t\t\u003cdiv data-elementor-type=\"wp-page\" data-elementor-id=\"434\" class=\"elementor elementor-434\" data-elementor-post-type=\"page\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-element elementor-element-2f5b9f7 e-flex e-con-boxed e-con e-parent\" data-id=\"2f5b9f7\" data-element_type=\"container\" data-e-type=\"container\"\u003e\n\t\t\t\t\t\u003cdiv class=\"e-con-inner\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-element elementor-element-b25ace4 elementor-widget elementor-widget-heading\" data-id=\"b25ace4\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-widget-container\"\u003e\n\t\t\t\t\t\u003ch2 class=\"elementor-heading-title elementor-size-default\"\u003eMesa Diretora\u003c/h2\u003e\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\u003cdiv class=\"elementor-element elementor-element-3525ca0 e-grid e-con-boxed e-con e-parent\" data-id=\"3525ca0\" data-element_type=\"container\" data-e-type=\"container\"\u003e\n\t\t\t\t\t\u003cdiv class=\"e-con-inner\"\u003e\n\t\t\u003cdiv class=\"elementor-element elementor-element-863e43c e-con-full e-flex e-con e-child\" data-id=\"863e43c\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{\u0026quot;background_background\u0026quot;:\u0026quot;classic\u0026quot;}\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-element elementor-element-948e844 elementor-widget__width-initial elementor-widget-mobile__width-initial elementor-widget elementor-widget-image\" data-id=\"948e844\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-widget-container\"\u003e\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\u003cimg fetchpriority=\"high\" decoding=\"async\" width=\"500\" height=\"500\" src=\"https://cmcaucaia.ce.gov.br/wp-content/uploads/2025/02/DrTanilo.webp\" class=\"attachment-full size-full wp-image-651\" alt=\"\" srcset=\"https://cmcaucaia.ce.gov.br/wp-content/uploads/2025/02/DrTanilo.webp 500w, https://cmcaucaia.ce.gov.br/wp-content/uploads/2025/02/DrTanilo-300x300.webp 300w, https://cmcaucaia.ce.gov.br/wp-content/uploads/2025/02/DrTanilo-150x150.webp 150w\" sizes=\"(max-width: 500px) 100vw, 500px\" /\u003e\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\u003cdiv class=\"elementor-element elementor-element-2533bc6 e-con-full e-flex e-con e-child\" data-id=\"2533bc6\" data-element_type=\"container\" data-e-type=\"container\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-element elementor-element-ad874c3 elementor-widget elementor-widget-heading\" data-id=\"ad874c3\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-widget-container\"\u003e\n\t\t\t\t\t\u003ch2 class=\"elementor-heading-title elementor-size-default\"\u003eTanilo Menezes\u003c/h2\u003e\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003cdiv class=\"elementor-element elementor-element-b9c88a6 elementor-widget elementor-widget-heading\" data-id=\"b9c88a6\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-widget-container\"\u003e\n\t\t\t\t\t\u003ch2 class=\"elementor-heading-title elementor-size-default\"\u003eMDB\u003c/h2\u003e\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003cdiv class=\"elementor-element elementor-element-bd635b5 elementor-widget elementor-widget-text-editor\" data-id=\"bd635b5\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-widget-container\"\u003e\n\t\t\t\t\t\t\t\t\t\u003cp\u003ePresidente\u003c/p\u003e\t\t\t\t\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\u003cdiv class=\"elementor-element elementor-element-f47a43e e-con-full e-flex e-con e-child\" data-id=\"f47a43e\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{\u0026quot;background_background\u0026quot;:\u0026quot;classic\u0026quot;}\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-element elementor-element-ec14b34 elementor-widget__width-initial elementor-widget-mobile__width-initial elementor-widget elementor-widget-image\" data-id=\"ec14b34\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-widget-container\"\u003e\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\u003cimg decoding=\"async\" width=\"500\" height=\"500\" src=\"https://cmcaucaia.ce.gov.br/wp-content/uploads/2025/02/JWellington.webp\" class=\"attachment-full size-full wp-image-653\" alt=\"\" srcset=\"https://cmcaucaia.ce.gov.br/wp-content/uploads/2025/02/JWellington.webp 500w, https://cmcaucaia.ce.gov.br/wp-content/uploads/2025/02/JWellington-300x300.webp 300w, https://cmcaucaia.ce.gov.br/wp-content/uploads/2025/02/JWellington-150x150.webp 150w\" sizes=\"(max-width: 500px) 100vw, 500px\" /\u003e\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\u003cdiv class=\"elementor-element elementor-element-76af9cd e-con-full e-flex e-con e-child\" data-id=\"76af9cd\" data-element_type=\"container\" data-e-type=\"container\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-element elementor-element-55d88b9 elementor-widget elementor-widget-heading\" data-id=\"55d88b9\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-widget-container\"\u003e\n\t\t\t\t\t\u003ch2 class=\"elementor-heading-title elementor-size-default\"\u003eJ. Wellington\u003c/h2\u003e\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003cdiv class=\"elementor-element elementor-element-c3c925c elementor-widget elementor-widget-heading\" data-id=\"c3c925c\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-widget-container\"\u003e\n\t\t\t\t\t\u003ch2 class=\"elementor-heading-title elementor-size-default\"\u003ePSD\u003c/h2\u003e\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003cdiv class=\"elementor-element elementor-element-bc72125 elementor-widget elementor-widget-text-editor\" data-id=\"bc72125\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-widget-container\"\u003e\n\t\t\t\t\t\t\t\t\t\u003cp\u003e1º Vice-presidente\u003c/p\u003e\t\t\t\t\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\u003cdiv class=\"elementor-element elementor-element-82dd47f e-con-full e-flex e-con e-child\" data-id=\"82dd47f\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{\u0026quot;background_background\u0026quot;:\u0026quot;classic\u0026quot;}\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-element elementor-element-59ef2cc elementor-widget__width-initial elementor-widget-mobile__width-initial elementor-widget elementor-widget-image\" data-id=\"59ef2cc\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-widget-container\"\u003e\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\u003cimg decoding=\"async\" width=\"500\" height=\"500\" src=\"https://cmcaucaia.ce.gov.br/wp-content/uploads/2025/02/AndersonDoGabriel.webp\" class=\"attachment-full size-full wp-image-645\" alt=\"\" srcset=\"https://cmcaucaia.ce.gov.br/wp-content/uploads/2025/02/AndersonDoGabriel.webp 500w, https://cmcaucaia.ce.gov.br/wp-content/uploads/2025/02/AndersonDoGabriel-300x300.webp 300w, https://cmcaucaia.ce.gov.br/wp-content/uploads/2025/02/AndersonDoGabriel-150x150.webp 150w\" sizes=\"(max-width: 500px) 100vw, 500px\" /\u003e\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\u003cdiv class=\"elementor-element elementor-element-e9e3e46 e-con-full e-flex e-con e-child\" data-id=\"e9e3e46\" data-element_type=\"container\" data-e-type=\"container\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-element elementor-element-3b2f4d1 elementor-widget elementor-widget-heading\" data-id=\"3b2f4d1\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-widget-container\"\u003e\n\t\t\t\t\t\u003ch2 class=\"elementor-heading-title elementor-size-default\"\u003eAnderson do Gabriel\u003c/h2\u003e\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003cdiv class=\"elementor-element elementor-element-c81ad03 elementor-widget elementor-widget-heading\" data-id=\"c81ad03\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-widget-container\"\u003e\n\t\t\t\t\t\u003ch2 class=\"elementor-heading-title elementor-size-default\"\u003ePRD\u003c/h2\u003e\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003cdiv class=\"elementor-element elementor-element-01d611e elementor-widget elementor-widget-text-editor\" data-id=\"01d611e\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-widget-container\"\u003e\n\t\t\t\t\t\t\t\t\t\u003cp\u003e2º Vice-presidente\u003c/p\u003e\t\t\t\t\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\u003cdiv class=\"elementor-element elementor-element-25318fd e-con-full e-flex e-con e-child\" data-id=\"25318fd\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{\u0026quot;background_background\u0026quot;:\u0026quot;classic\u0026quot;}\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-element elementor-element-ec6b339 elementor-widget__width-initial elementor-widget-mobile__width-initial elementor-widget elementor-widget-image\" data-id=\"ec6b339\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-widget-container\"\u003e\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\u003cimg loading=\"lazy\" decoding=\"async\" width=\"500\" height=\"500\" src=\"https://cmcaucaia.ce.gov.br/wp-content/uploads/2025/02/Bene.webp\" class=\"attachment-full size-full wp-image-667\" alt=\"\" srcset=\"https://cmcaucaia.ce.gov.br/wp-content/uploads/2025/02/Bene.webp 500w, https://cmcaucaia.ce.gov.br/wp-content/uploads/2025/02/Bene-300x300.webp 300w, https://cmcaucaia.ce.gov.br/wp-content/uploads/2025/02/Bene-150x150.webp 150w\" sizes=\"(max-width: 500px) 100vw, 500px\" /\u003e\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\u003cdiv class=\"elementor-element elementor-element-d1bc9c3 e-con-full e-flex e-con e-child\" data-id=\"d1bc9c3\" data-element_type=\"container\" data-e-type=\"container\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-element elementor-element-314c461 elementor-widget elementor-widget-heading\" data-id=\"314c461\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-widget-container\"\u003e\n\t\t\t\t\t\u003ch2 class=\"elementor-heading-title elementor-size-default\"\u003eBené Cunha\u003c/h2\u003e\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003cdiv class=\"elementor-element elementor-element-f430062 elementor-widget elementor-widget-heading\" data-id=\"f430062\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-widget-container\"\u003e\n\t\t\t\t\t\u003ch2 class=\"elementor-heading-title elementor-size-default\"\u003eDC\u003c/h2\u003e\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003cdiv class=\"elementor-element elementor-element-02d8d58 elementor-widget elementor-widget-text-editor\" data-id=\"02d8d58\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-widget-container\"\u003e\n\t\t\t\t\t\t\t\t\t\u003cp\u003e1º Secretário\u003c/p\u003e\t\t\t\t\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\u003cdiv class=\"elementor-element elementor-element-269b1da e-con-full e-flex e-con e-child\" data-id=\"269b1da\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{\u0026quot;background_background\u0026quot;:\u0026quot;classic\u0026quot;}\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-element elementor-element-2600fa0 elementor-widget__width-initial elementor-widget-mobile__width-initial elementor-widget elementor-widget-image\" data-id=\"2600fa0\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-widget-container\"\u003e\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\u003cimg loading=\"lazy\" decoding=\"async\" width=\"500\" height=\"500\" src=\"https://cmcaucaia.ce.gov.br/wp-content/uploads/2025/02/LianaCordeiro.webp\" class=\"attachment-full size-full wp-image-655\" alt=\"\" srcset=\"https://cmcaucaia.ce.gov.br/wp-content/uploads/2025/02/LianaCordeiro.webp 500w, https://cmcaucaia.ce.gov.br/wp-content/uploads/2025/02/LianaCordeiro-300x300.webp 300w, https://cmcaucaia.ce.gov.br/wp-content/uploads/2025/02/LianaCordeiro-150x150.webp 150w\" sizes=\"(max-width: 500px) 100vw, 500px\" /\u003e\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\u003cdiv class=\"elementor-element elementor-element-ea5115d e-con-full e-flex e-con e-child\" data-id=\"ea5115d\" data-element_type=\"container\" data-e-type=\"container\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-element elementor-element-03bb499 elementor-widget elementor-widget-heading\" data-id=\"03bb499\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-widget-container\"\u003e\n\t\t\t\t\t\u003ch2 class=\"elementor-heading-title elementor-size-default\"\u003eLiana Cordeiro\u003c/h2\u003e\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003cdiv class=\"elementor-element elementor-element-ec1fdc0 elementor-widget elementor-widget-heading\" data-id=\"ec1fdc0\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-widget-container\"\u003e\n\t\t\t\t\t\u003ch2 class=\"elementor-heading-title elementor-size-default\"\u003ePT\u003c/h2\u003e\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003cdiv class=\"elementor-element elementor-element-ccc9f24 elementor-widget elementor-widget-text-editor\" data-id=\"ccc9f24\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-widget-container\"\u003e\n\t\t\t\t\t\t\t\t\t\u003cp\u003e2º Secretário\u003c/p\u003e\t\t\t\t\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\u003cdiv class=\"elementor-element elementor-element-ea43e19 e-con-full e-flex e-con e-child\" data-id=\"ea43e19\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{\u0026quot;background_background\u0026quot;:\u0026quot;classic\u0026quot;}\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-element elementor-element-381cd83 elementor-widget__width-initial elementor-widget-mobile__width-initial elementor-widget elementor-widget-image\" data-id=\"381cd83\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-widget-container\"\u003e\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\u003cimg loading=\"lazy\" decoding=\"async\" width=\"500\" height=\"500\" src=\"https://cmcaucaia.ce.gov.br/wp-content/uploads/2025/02/MarceloPintowebp.webp\" class=\"attachment-full size-full wp-image-656\" alt=\"\" srcset=\"https://cmcaucaia.ce.gov.br/wp-content/uploads/2025/02/MarceloPintowebp.webp 500w, https://cmcaucaia.ce.gov.br/wp-content/uploads/2025/02/MarceloPintowebp-300x300.webp 300w, https://cmcaucaia.ce.gov.br/wp-content/uploads/2025/02/MarceloPintowebp-150x150.webp 150w\" sizes=\"(max-width: 500px) 100vw, 500px\" /\u003e\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\u003cdiv class=\"elementor-element elementor-element-a8cb6ef e-con-full e-flex e-con e-child\" data-id=\"a8cb6ef\" data-element_type=\"container\" data-e-type=\"container\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-element elementor-element-748dd7c elementor-widget elementor-widget-heading\" data-id=\"748dd7c\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-widget-container\"\u003e\n\t\t\t\t\t\u003ch2 class=\"elementor-heading-title elementor-size-default\"\u003eMarcelo Pinto\u003c/h2\u003e\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003cdiv class=\"elementor-element elementor-element-c5423a3 elementor-widget elementor-widget-heading\" data-id=\"c5423a3\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-widget-container\"\u003e\n\t\t\t\t\t\u003ch2 class=\"elementor-heading-title elementor-size-default\"\u003ePV\u003c/h2\u003e\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003cdiv class=\"elementor-element elementor-element-3a567d1 elementor-widget elementor-widget-text-editor\" data-id=\"3a567d1\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\"\u003e\n\t\t\t\t\u003cdiv class=\"elementor-widget-container\"\u003e\n\t\t\t\t\t\t\t\t\t\u003cp\u003e3º Secretário\u003c/p\u003e\t\t\t\t\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t\t\t\u003c/div\u003e\n\t\t",
+                    "protected":  false
+                },
+    "excerpt":  {
+                    "rendered":  "\u003cp\u003eMesa Diretora Tanilo Menezes MDB Presidente J. Wellington PSD 1º Vice-presidente Anderson do Gabriel PRD 2º Vice-presidente Bené Cunha DC 1º Secretário Liana Cordeiro PT 2º Secretário Marcelo Pinto PV 3º Secretário\u003c/p\u003e\n",
+                    "protected":  false
+                },
+    "author":  1,
+    "featured_media":  0,
+    "parent":  0,
+    "menu_order":  0,
+    "comment_status":  "closed",
+    "ping_status":  "closed",
+    "template":  "",
+    "meta":  {
+                 "footnotes":  ""
+             },
+    "class_list":  [
+                       "post-434",
+                       "page",
+                       "type-page",
+                       "status-publish",
+                       "hentry"
+                   ],
+    "yoast_head":  "\u003c!-- This site is optimized with the Yoast SEO plugin v28.8 - https://yoast.com/product/yoast-seo-wordpress/ --\u003e\n\u003ctitle\u003eMesa Diretora - Camara Municipal de Caucaia\u003c/title\u003e\n\u003cmeta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" /\u003e\n\u003clink rel=\"canonical\" href=\"https://cmcaucaia.ce.gov.br/mesa-diretora/\" /\u003e\n\u003cmeta property=\"og:locale\" content=\"pt_BR\" /\u003e\n\u003cmeta property=\"og:type\" content=\"article\" /\u003e\n\u003cmeta property=\"og:title\" content=\"Mesa Diretora - Camara Municipal de Caucaia\" /\u003e\n\u003cmeta property=\"og:description\" content=\"Mesa Diretora Tanilo Menezes MDB Presidente J. Wellington PSD 1º Vice-presidente Anderson do Gabriel PRD 2º Vice-presidente Bené Cunha DC 1º Secretário Liana Cordeiro PT 2º Secretário Marcelo Pinto PV 3º Secretário\" /\u003e\n\u003cmeta property=\"og:url\" content=\"https://cmcaucaia.ce.gov.br/mesa-diretora/\" /\u003e\n\u003cmeta property=\"og:site_name\" content=\"Camara Municipal de Caucaia\" /\u003e\n\u003cmeta property=\"article:publisher\" content=\"https://www.facebook.com/cmcaucaia\" /\u003e\n\u003cmeta property=\"article:modified_time\" content=\"2025-02-11T17:13:56+00:00\" /\u003e\n\u003cmeta property=\"og:image\" content=\"https://cmcaucaia.ce.gov.br/wp-content/uploads/2025/02/DrTanilo.webp\" /\u003e\n\u003cmeta name=\"twitter:card\" content=\"summary_large_image\" /\u003e\n\u003cmeta name=\"twitter:site\" content=\"@cmcaucaia\" /\u003e\n\u003cscript type=\"application/ld+json\" class=\"yoast-schema-graph\"\u003e{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/cmcaucaia.ce.gov.br\\/mesa-diretora\\/\",\"url\":\"https:\\/\\/cmcaucaia.ce.gov.br\\/mesa-diretora\\/\",\"name\":\"Mesa Diretora - Camara Municipal de Caucaia\",\"isPartOf\":{\"@id\":\"https:\\/\\/cmcaucaia.ce.gov.br\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/cmcaucaia.ce.gov.br\\/mesa-diretora\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/cmcaucaia.ce.gov.br\\/mesa-diretora\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/cmcaucaia.ce.gov.br\\/wp-content\\/uploads\\/2025\\/02\\/DrTanilo.webp\",\"datePublished\":\"2025-01-21T12:53:48+00:00\",\"dateModified\":\"2025-02-11T17:13:56+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/cmcaucaia.ce.gov.br\\/mesa-diretora\\/#breadcrumb\"},\"inLanguage\":\"pt-BR\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/cmcaucaia.ce.gov.br\\/mesa-diretora\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"pt-BR\",\"@id\":\"https:\\/\\/cmcaucaia.ce.gov.br\\/mesa-diretora\\/#primaryimage\",\"url\":\"https:\\/\\/cmcaucaia.ce.gov.br\\/wp-content\\/uploads\\/2025\\/02\\/DrTanilo.webp\",\"contentUrl\":\"https:\\/\\/cmcaucaia.ce.gov.br\\/wp-content\\/uploads\\/2025\\/02\\/DrTanilo.webp\",\"width\":500,\"height\":500},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/cmcaucaia.ce.gov.br\\/mesa-diretora\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Início\",\"item\":\"https:\\/\\/cmcaucaia.ce.gov.br\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Mesa Diretora\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/cmcaucaia.ce.gov.br\\/#website\",\"url\":\"https:\\/\\/cmcaucaia.ce.gov.br\\/\",\"name\":\"Camara Municipal de Caucaia\",\"description\":\"Legislando para o povo\",\"publisher\":{\"@id\":\"https:\\/\\/cmcaucaia.ce.gov.br\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/cmcaucaia.ce.gov.br\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"pt-BR\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/cmcaucaia.ce.gov.br\\/#organization\",\"name\":\"Camara Municipal de Caucaia\",\"url\":\"https:\\/\\/cmcaucaia.ce.gov.br\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"pt-BR\",\"@id\":\"https:\\/\\/cmcaucaia.ce.gov.br\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/cmcaucaia.ce.gov.br\\/wp-content\\/uploads\\/2025\\/01\\/logo_cmc_2025_1@2x.webp\",\"contentUrl\":\"https:\\/\\/cmcaucaia.ce.gov.br\\/wp-content\\/uploads\\/2025\\/01\\/logo_cmc_2025_1@2x.webp\",\"width\":720,\"height\":176,\"caption\":\"Camara Municipal de Caucaia\"},\"image\":{\"@id\":\"https:\\/\\/cmcaucaia.ce.gov.br\\/#\\/schema\\/logo\\/image\\/\"},\"sameAs\":[\"https:\\/\\/www.facebook.com\\/cmcaucaia\",\"https:\\/\\/x.com\\/cmcaucaia\",\"https:\\/\\/www.instagram.com\\/camaramunicipaldecaucaia\\/\"]}]}\u003c/script\u003e\n\u003c!-- / Yoast SEO plugin. --\u003e",
+    "yoast_head_json":  {
+                            "title":  "Mesa Diretora - Camara Municipal de Caucaia",
+                            "robots":  {
+                                           "index":  "index",
+                                           "follow":  "follow",
+                                           "max-snippet":  "max-snippet:-1",
+                                           "max-image-preview":  "max-image-preview:large",
+                                           "max-video-preview":  "max-video-preview:-1"
+                                       },
+                            "canonical":  "https://cmcaucaia.ce.gov.br/mesa-diretora/",
+                            "og_locale":  "pt_BR",
+                            "og_type":  "article",
+                            "og_title":  "Mesa Diretora - Camara Municipal de Caucaia",
+                            "og_description":  "Mesa Diretora Tanilo Menezes MDB Presidente J. Wellington PSD 1º Vice-presidente Anderson do Gabriel PRD 2º Vice-presidente Bené Cunha DC 1º Secretário Liana Cordeiro PT 2º Secretário Marcelo Pinto PV 3º Secretário",
+                            "og_url":  "https://cmcaucaia.ce.gov.br/mesa-diretora/",
+                            "og_site_name":  "Camara Municipal de Caucaia",
+                            "article_publisher":  "https://www.facebook.com/cmcaucaia",
+                            "article_modified_time":  "2025-02-11T17:13:56+00:00",
+                            "og_image":  [
+                                             {
+                                                 "url":  "https://cmcaucaia.ce.gov.br/wp-content/uploads/2025/02/DrTanilo.webp",
+                                                 "type":  "",
+                                                 "width":  "",
+                                                 "height":  ""
+                                             }
+                                         ],
+                            "twitter_card":  "summary_large_image",
+                            "twitter_site":  "@cmcaucaia",
+                            "schema":  {
+                                           "@context":  "https://schema.org",
+                                           "@graph":  [
+                                                          {
+                                                              "@type":  "WebPage",
+                                                              "@id":  "https://cmcaucaia.ce.gov.br/mesa-diretora/",
+                                                              "url":  "https://cmcaucaia.ce.gov.br/mesa-diretora/",
+                                                              "name":  "Mesa Diretora - Camara Municipal de Caucaia",
+                                                              "isPartOf":  {
+                                                                               "@id":  "https://cmcaucaia.ce.gov.br/#website"
+                                                                           },
+                                                              "primaryImageOfPage":  {
+                                                                                         "@id":  "https://cmcaucaia.ce.gov.br/mesa-diretora/#primaryimage"
+                                                                                     },
+                                                              "image":  {
+                                                                            "@id":  "https://cmcaucaia.ce.gov.br/mesa-diretora/#primaryimage"
+                                                                        },
+                                                              "thumbnailUrl":  "https://cmcaucaia.ce.gov.br/wp-content/uploads/2025/02/DrTanilo.webp",
+                                                              "datePublished":  "2025-01-21T12:53:48+00:00",
+                                                              "dateModified":  "2025-02-11T17:13:56+00:00",
+                                                              "breadcrumb":  {
+                                                                                 "@id":  "https://cmcaucaia.ce.gov.br/mesa-diretora/#breadcrumb"
+                                                                             },
+                                                              "inLanguage":  "pt-BR",
+                                                              "potentialAction":  [
+                                                                                      {
+                                                                                          "@type":  "ReadAction",
+                                                                                          "target":  [
+                                                                                                         "https://cmcaucaia.ce.gov.br/mesa-diretora/"
+                                                                                                     ]
+                                                                                      }
+                                                                                  ]
+                                                          },
+                                                          {
+                                                              "@type":  "ImageObject",
+                                                              "inLanguage":  "pt-BR",
+                                                              "@id":  "https://cmcaucaia.ce.gov.br/mesa-diretora/#primaryimage",
+                                                              "url":  "https://cmcaucaia.ce.gov.br/wp-content/uploads/2025/02/DrTanilo.webp",
+                                                              "contentUrl":  "https://cmcaucaia.ce.gov.br/wp-content/uploads/2025/02/DrTanilo.webp",
+                                                              "width":  500,
+                                                              "height":  500
+                                                          },
+                                                          {
+                                                              "@type":  "BreadcrumbList",
+                                                              "@id":  "https://cmcaucaia.ce.gov.br/mesa-diretora/#breadcrumb",
+                                                              "itemListElement":  [
+                                                                                      {
+                                                                                          "@type":  "ListItem",
+                                                                                          "position":  1,
+                                                                                          "name":  "Início",
+                                                                                          "item":  "https://cmcaucaia.ce.gov.br/"
+                                                                                      },
+                                                                                      {
+                                                                                          "@type":  "ListItem",
+                                                                                          "position":  2,
+                                                                                          "name":  "Mesa Diretora"
+                                                                                      }
+                                                                                  ]
+                                                          },
+                                                          {
+                                                              "@type":  "WebSite",
+                                                              "@id":  "https://cmcaucaia.ce.gov.br/#website",
+                                                              "url":  "https://cmcaucaia.ce.gov.br/",
+                                                              "name":  "Camara Municipal de Caucaia",
+                                                              "description":  "Legislando para o povo",
+                                                              "publisher":  {
+                                                                                "@id":  "https://cmcaucaia.ce.gov.br/#organization"
+                                                                            },
+                                                              "potentialAction":  [
+                                                                                      {
+                                                                                          "@type":  "SearchAction",
+                                                                                          "target":  {
+                                                                                                         "@type":  "EntryPoint",
+                                                                                                         "urlTemplate":  "https://cmcaucaia.ce.gov.br/?s={search_term_string}"
+                                                                                                     },
+                                                                                          "query-input":  {
+                                                                                                              "@type":  "PropertyValueSpecification",
+                                                                                                              "valueRequired":  true,
+                                                                                                              "valueName":  "search_term_string"
+                                                                                                          }
+                                                                                      }
+                                                                                  ],
+                                                              "inLanguage":  "pt-BR"
+                                                          },
+                                                          {
+                                                              "@type":  "Organization",
+                                                              "@id":  "https://cmcaucaia.ce.gov.br/#organization",
+                                                              "name":  "Camara Municipal de Caucaia",
+                                                              "url":  "https://cmcaucaia.ce.gov.br/",
+                                                              "logo":  {
+                                                                           "@type":  "ImageObject",
+                                                                           "inLanguage":  "pt-BR",
+                                                                           "@id":  "https://cmcaucaia.ce.gov.br/#/schema/logo/image/",
+                                                                           "url":  "https://cmcaucaia.ce.gov.br/wp-content/uploads/2025/01/logo_cmc_2025_1@2x.webp",
+                                                                           "contentUrl":  "https://cmcaucaia.ce.gov.br/wp-content/uploads/2025/01/logo_cmc_2025_1@2x.webp",
+                                                                           "width":  720,
+                                                                           "height":  176,
+                                                                           "caption":  "Camara Municipal de Caucaia"
+                                                                       },
+                                                              "image":  {
+                                                                            "@id":  "https://cmcaucaia.ce.gov.br/#/schema/logo/image/"
+                                                                        },
+                                                              "sameAs":  [
+                                                                             "https://www.facebook.com/cmcaucaia",
+                                                                             "https://x.com/cmcaucaia",
+                                                                             "https://www.instagram.com/camaramunicipaldecaucaia/"
+                                                                         ]
+                                                          }
+                                                      ]
+                                       }
+                        },
+    "_links":  {
+                   "self":  [
+                                {
+                                    "href":  "https://cmcaucaia.ce.gov.br/wp-json/wp/v2/pages/434",
+                                    "targetHints":  {
+                                                        "allow":  [
+                                                                      "GET"
+                                                                  ]
+                                                    }
+                                }
+                            ],
+                   "collection":  [
+                                      {
+                                          "href":  "https://cmcaucaia.ce.gov.br/wp-json/wp/v2/pages"
+                                      }
+                                  ],
+                   "about":  [
+                                 {
+                                     "href":  "https://cmcaucaia.ce.gov.br/wp-json/wp/v2/types/page"
+                                 }
+                             ],
+                   "author":  [
+                                  {
+                                      "embeddable":  true,
+                                      "href":  "https://cmcaucaia.ce.gov.br/wp-json/wp/v2/users/1"
+                                  }
+                              ],
+                   "replies":  [
+                                   {
+                                       "embeddable":  true,
+                                       "href":  "https://cmcaucaia.ce.gov.br/wp-json/wp/v2/comments?post=434"
+                                   }
+                               ],
+                   "version-history":  [
+                                           {
+                                               "count":  19,
+                                               "href":  "https://cmcaucaia.ce.gov.br/wp-json/wp/v2/pages/434/revisions"
+                                           }
+                                       ],
+                   "predecessor-version":  [
+                                               {
+                                                   "id":  803,
+                                                   "href":  "https://cmcaucaia.ce.gov.br/wp-json/wp/v2/pages/434/revisions/803"
+                                               }
+                                           ],
+                   "wp:attachment":  [
+                                         {
+                                             "href":  "https://cmcaucaia.ce.gov.br/wp-json/wp/v2/media?parent=434"
+                                         }
+                                     ],
+                   "curies":  [
+                                  {
+                                      "name":  "wp",
+                                      "href":  "https://api.w.org/{rel}",
+                                      "templated":  true
+                                  }
+                              ]
+               },
+    "_embedded":  {
+                      "author":  [
+                                     {
+                                         "code":  "rest_user_invalid_id",
+                                         "message":  "ID de usuário inválido.",
+                                         "data":  {
+                                                      "status":  404
+                                                  }
+                                     }
+                                 ]
+                  }
+}
